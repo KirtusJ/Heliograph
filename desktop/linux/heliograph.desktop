@@ -1,0 +1,13 @@
+[Desktop Entry]
+Version=1.0
+Type=Application
+Name=Heliograph
+GenericName=3D material lab
+Comment=Study a torus knot in gold, jade and titanium
+Exec=heliograph-lab
+TryExec=heliograph-lab
+Icon=heliograph-lab
+Terminal=false
+Categories=Graphics;3DGraphics;
+Keywords=Canary;Humboldt;rendering;materials;geometry;
+StartupWMClass=Heliograph

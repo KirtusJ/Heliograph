@@ -1,0 +1,41 @@
+0.00 image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+10.16 desktop
+12.94 ready 203406
+13.06 spc HELIOGRAPH scene=1 angle=514 material=0 paused=1 test=0
+14.33 screendump before 1280 800
+14.38 t HELIOGRAPH panel open
+15.55 screendump empty 1280 800
+15.60 t HELIOGRAPH panel closed
+16.76 screendump returned 1280 800
+16.81 identical 230400 pixels before returned
+17.26 mouse 528 336 HELIOGRAPH panel open
+18.88 screendump clicked 1280 800
+18.94 identical 230400 pixels empty clicked
+19.35 mouse 320 180 HELIOGRAPH panel closed
+20.64 screendump back 1280 800
+20.70 identical 230400 pixels before back
+20.77 t HELIOGRAPH panel open
+21.05 3 HELIOGRAPH scene=3 angle=514 material=0 paused=1 test=0
+21.10 t HELIOGRAPH panel open
+21.20 b HELIOGRAPH scene=1 angle=426 material=0 paused=1 test=1
+22.33 ignored T during B
+56.41 geometry complete 252
+58.39 screendump geometry-restored 1280 800
+58.44 t HELIOGRAPH panel open
+59.52 screendump geometry 1280 800
+59.57 r HELIOGRAPH scene=1 angle=426 material=0 paused=1 test=2
+71.84 screendump preview 1280 800
+75.72 resolution complete 72
+77.69 screendump resolution-restored 1280 800
+77.75 t HELIOGRAPH panel open
+78.87 screendump resolution 1280 800
+78.92 b HELIOGRAPH scene=1 angle=426 material=0 paused=1 test=1
+79.46 6 HELIOGRAPH scene=6 angle=566 material=0 paused=1 test=0
+79.51 t HELIOGRAPH panel open
+80.63 screendump interrupted 1280 800
+80.67 identical 230400 pixels resolution interrupted
+80.72 esc HELIOGRAPH exit
+80.73 PASS 252 HFRAME and 72 HRES rows, nine counters per frame, ordered completion
+80.76 PASS 208000 RGB pixels above the footer
+80.79 PASS 208000 RGB pixels above the footer
+81.39 PASS panels

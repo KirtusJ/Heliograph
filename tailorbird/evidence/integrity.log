@@ -1,0 +1,14 @@
+Canary sha256 e17b0c4ff6a5b971bcb6527298547eee995d4ca7c78deb8ebd1ea93a69c5a0de
+Humboldt sha256 c78645390d945f449e1641b918d857e2d8fd304234eccc57c333fe3386611294
+link ELF sha256 c78645390d945f449e1641b918d857e2d8fd304234eccc57c333fe3386611294
+kernel.canary: 209 functions always end, sha256 cbe3317f1a165371f5e2e5a55aed8edb7abad4cf4de0f256d80690a2eaf6f2dd
+kernel: 44970 code bytes, 13034 decoded scalar instructions including padding
+hall.humboldt.canary: 294 functions always end, sha256 f09934bdaf9a84f9b865a02a9eb73315fc2802a65ab6bd45c696f96e08935bb9
+linked hall command sha256 911f12ee8ee0544462287a80b387b2bb1bfedefe004b7594da9ae64e5c3f5fab
+PASS shell wrappers discard stale outputs and stop on failed check, show or incomplete report
+PASS ISO gate, 45526 executable kernel bytes, kernel copy, mapped hall and builder, sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+PASS host ELF, raw hall, gate and minimal image, hall sha256 3ca80b8062a4fd3c002a009f2363400fcb49bf46321d5f5894bd1ecac9b3e68c
+PASS modified ELF member and raw hall, truncation, aliases and duplicate entries refused
+PASS missing, short, stale and changed kernel with a new valid trailer refused
+PASS potential nontermination, missing reports, SIMD and incomplete instructions refused
+G5 builder and counterchecks passed.

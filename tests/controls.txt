@@ -1,0 +1,57 @@
+use scene
+# State transitions are checked independently of a window system and wall clock.
+data _bench_modes = "152364"
+fn controls() {
+    t = hg_state()
+    if t[0] != 1 or t[1] != 426 or t[2] != 0 or t[3] != 0 { stop("Unexpected initial scene") }
+    for mode in 1 .. 7 {
+        hg_key(t,'0'+mode)
+        if t[0] != mode { stop("Number-key scene mismatch") }
+    }
+    hg_key(t,'m')
+    if t[2] != 1 { stop("Missing jade") }
+    hg_key(t,'M')
+    if t[2] != 2 { stop("Missing titanium") }
+    hg_key(t,'m')
+    if t[2] != 0 { stop("Material did not wrap to gold") }
+    hg_key(t,' ')
+    hg_next(t)
+    if t[1] != 426 or t[3] != 1 { stop("Held scene moved") }
+    t[1] = 0
+    hg_key(t,'<')
+    if t[1] != 1020 { stop("Left did not wrap") }
+    hg_key(t,'>')
+    if t[1] != 0 { stop("Right did not wrap") }
+    hg_key(t,' ')
+    t[1] = 1023
+    hg_next(t)
+    if t[1] != 1 { stop("Auto-rotation did not wrap") }
+    hg_key(t,'M')
+    hg_key(t,'b')
+    for i in 0 .. 252 {
+        if t[4] != 1 or t[5] != i or t[0] != _bench_modes[i/42]-'0' or t[1] != 426+7*(i%42) or t[2] != 0 {
+            stop("Geometry sequence mismatch at ",decimal(i))
+        }
+        hg_next(t)
+    }
+    if t[4] != 0 or t[5] != 0 or t[0] != 1 or t[1] != 426 { stop("Geometry benchmark did not reset") }
+    hg_key(t,'5')
+    hg_key(t,'m')
+    hg_key(t,'R')
+    for j in 0 .. 72 {
+        if t[4] != 2 or t[5] != j { stop("Resolution sequence mismatch at ",decimal(j)) }
+        hg_next(t)
+    }
+    if t[4] != 0 or t[5] != 0 or t[0] != 5 or t[1] != 426 or t[2] != 1 {
+        stop("Resolution pass did not restore scene")
+    }
+    hg_key(t,'B')
+    hg_next(t)
+    hg_key(t,'3')
+    if t[4] != 0 or t[5] != 0 or t[0] != 3 { stop("Failed to cancel benchmark") }
+    # First integer z satisfying the 660/256-pixel projected error bound.
+    if hg_lod(1796) != 2 or hg_lod(1797) != 1 or hg_lod(6585) != 1 or hg_lod(6586) != 0 {
+        stop("Projected detail threshold mismatch")
+    }
+    put("PASS  controls, two level-of-detail thresholds, 252 geometry and 72 resolution steps\n")
+}

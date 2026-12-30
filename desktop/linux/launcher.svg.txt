@@ -1,0 +1,22 @@
+# Translate the Tailorbird launcher paths to an XDG scalable icon.
+fn main(d) {
+    put("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 1000 1000\" width=\"128\" height=\"128\">\n")
+    put("  <title>Heliograph</title>\n")
+    i = 0
+    while i < len(d) {
+        e = find(d,10,i)
+        if e-i > 10 and d[i+1] != ' ' {
+            ink = d[i:i+7]
+            if d[i+8] == 'O' {
+                x = i+10
+                y = find(d,32,x)+1
+                r = find(d,32,y)+1
+                put("  <circle fill=\"",ink,"\" cx=\"",d[x:y-1],"\" cy=\"",d[y:r-1],"\" r=\"",d[r:e],"\"/>\n")
+            } else if d[i+8] == 'M' {
+                put("  <path fill=\"",ink,"\" d=\"",d[i+8:e],"\"/>\n")
+            } else { stop("unexpected glyph") }
+        }
+        i = e+1
+    }
+    put("</svg>\n")
+}

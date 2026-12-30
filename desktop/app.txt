@@ -1,0 +1,244 @@
+use lab, platform, results
+
+# Desktop control loop. The platform provides events, pixels and a clock.
+const D_EVENT = 0
+const D_CLOCK = 1
+const D_HZ = 2
+const D_VIEW = 3
+const D_DIRTY = 4
+const D_LEFT = 5
+const D_RIGHT = 6
+const D_MIN = 7
+const D_HIDE = 8
+const D_PANEL = 9
+const D_FRESH = 10
+const D_SIZE = 11
+const D_PROBE = 12
+const D_STATS = 13
+const D_SHEET = 14
+
+fn desktop() {
+    d = list(15)
+    d[D_EVENT] = bytes(64)
+    d[D_CLOCK] = bytes(8)
+    d[D_HZ] = os_hz(d)
+    d[D_VIEW] = bytes(16)
+    for i in 4 .. 13 { d[i] = 0 }
+    d[D_DIRTY] = 1
+    d[D_STATS] = hg_stats()
+    d[D_SHEET] = bytes(HG_PIXELS)
+    return d
+}
+fn micros(d,ticks) {
+    f = d[D_HZ]
+    return ticks/f*1000000 + (ticks%f)*1000000/f
+}
+fn delay(ms) {
+    if ms > 0 {
+        b = bytes(4)
+        set4(b,0,ms)
+        host(7,10,b)
+    }
+}
+
+# Left click selects swatches and footer controls. A click in the picture
+# toggles hold. The clean-view shortcut hides the whole HUD.
+fn pointing(d,t,x,y) {
+    if t[4] == 2 { return '0'+t[0] }
+    if x < 0 or x >= 640 or y < 0 or y >= 360 { return 0 }
+    if d[D_PANEL] {
+        if x >= 550 and y >= 325 { return 27 }
+        r = d[D_STATS]
+        if r[0] == 0 and x >= 15 and x <= 211 {
+            if y >= 69 and y <= 102 { return 'b' }
+            if y >= 139 and y <= 172 { return 'r' }
+        }
+        return 't'
+    }
+    hidden = d[D_HIDE] and t[4] == 0
+    if not hidden and x >= 495 and x <= 573 and y >= 328 and y <= 343 { return 't' }
+    if hidden or y < 325 {
+        if (t[0] == 1 or t[0] == 5) and not d[D_HIDE] and t[4] == 0 {
+            if x >= 20 and x < 80 and y >= 117 and y < 140 {
+                t[2] = (x-20)/20
+                d[D_DIRTY] = 1
+                return 0
+            }
+        }
+        return ' '
+    }
+    if y < 343 { return 0 }
+    if x >= 15 and x < 87 { return '1'+t[0]%6 }
+    if x >= 101 and x < 173 { return 'm' }
+    if x >= 187 and x < 259 { return ' ' }
+    if x >= 273 and x < 317 { return '<' }
+    if x >= 317 and x < 361 { return '>' }
+    if x >= 376 and x < 430 { return 'b' }
+    if x >= 445 and x < 529 { return 'r' }
+    if x >= 568 and x < 626 { return 27 }
+    return 0
+}
+fn event_key(d,k,down) {
+    if k == '<' { d[D_LEFT] = down }
+    if k == '>' { d[D_RIGHT] = down }
+    if down == 0 { return 0 }
+    if k == '<' or k == '>' { d[D_FRESH] = 1 }
+    return k
+}
+fn release_keys(d) {
+    d[D_LEFT] = 0 d[D_RIGHT] = 0 d[D_FRESH] = 0
+}
+fn apply_key(d,t,k) {
+    if k == 27 { return 0 }
+    if k == 't' and t[4] == 0 {
+        d[D_PANEL] = 1-d[D_PANEL]
+        d[D_DIRTY] = 1
+        release_keys(d)
+        return 1
+    }
+    if d[D_PANEL] {
+        release_keys(d)
+        if k == 'b' or k == 'r' or k >= '1' and k <= '6' { d[D_PANEL] = 0 }
+        else { return 1 }
+    }
+    if k == 'h' { d[D_HIDE] = 1-d[D_HIDE] }
+    if k >= '1' and k <= '6' or k == ' ' or k == 'b' or k == 'm' or k == 'r' or k == '<' or k == '>' {
+        hg_key(t,k)
+    }
+    if k != 0 { d[D_DIRTY] = 1 }
+    return 1
+}
+fn pump(d,t) {
+    for i in 0 .. 512 {
+        k = os_event(d,t)
+        if k < 0 { break }
+        if not apply_key(d,t,k) { return 0 }
+    }
+    if d[D_FRESH] == 0 {
+        if d[D_LEFT] { apply_key(d,t,'<') }
+        else if d[D_RIGHT] { apply_key(d,t,'>') }
+    }
+    return 1
+}
+fn sample(t,c,render,present) {
+    name = join("HFRAME tier=",decimal(t[0]-1)," frame=",decimal(t[5]%42))
+    if t[4] == 2 {
+        dim = hg_dimensions(t[5]/12)
+        name = join("HRES width=",decimal(dim & 65535)," height=",decimal(dim >> 16)," frame=",decimal(t[5]%12))
+    }
+    line = join(name," source=",decimal(get4(c,0))," tris=",decimal(get4(c,4)),
+        " culled=",decimal(get4(c,8))," transformed=",decimal(get4(c,12)),
+        " raster=",decimal(get4(c,16))," sampled=",decimal(get4(c,20)))
+    line = join(line," zpass_tris=",decimal(get4(c,24))," covered=",decimal(get4(c,28)),
+        " zpass_px=",decimal(get4(c,32))," render_us=",decimal(render),
+        " present_us=",decimal(present)," total_us=",decimal(render+present),"\n")
+    log(line)
+}
+# The lab always renders at its original resolution. The desktop R pass
+# instead hands every full-size raster to SDL or GDI and lets the host
+# fit it to the window. Never change the user's desktop display mode.
+fn configure(d,t) {
+    probe = 0
+    level = 0
+    if t[4] == 2 { level = t[5]/12 probe = level+1 }
+    if probe != d[D_PROBE] {
+        host(7,70+probe,"")
+        d[D_PROBE] = probe
+    }
+    if level != d[D_SIZE] {
+        if not os_target(d,level) { return 0 }
+        d[D_SIZE] = level
+    }
+    return 1
+}
+fn redraw(d,s,t) {
+    if t[4] == 2 {
+        f = hg_probe(s,t[5])
+        return f[0:len(f)/2]
+    }
+    if d[D_PANEL] { hg_panel(d[D_STATS],d[D_SHEET]) return d[D_SHEET] }
+    if d[D_HIDE] and t[4] == 0 {
+        f = hg_render(s,t)
+        return f[0:HG_PIXELS]
+    }
+    f = hg_present(s,t)
+    hg_guide(d[D_STATS],t,f)
+    return f
+}
+fn tick(d,s,t) {
+    start = os_now(d)
+    if not pump(d,t) { return 0 }
+    if d[D_MIN] { delay(40) return 1 }
+    if t[4] == 0 and (t[3] or d[D_PANEL]) and d[D_DIRTY] == 0 { delay(15) return 1 }
+    if not configure(d,t) { log("Heliograph: could not create the render target\n") return -1 }
+    first = os_now(d)
+    frame = redraw(d,s,t)
+    rendered = os_now(d)
+    if os_show(d,frame) == 0 { return -1 }
+    end = os_now(d)
+    d[D_DIRTY] = 0
+    t[6] = (micros(d,end-first)+500)/1000
+    before = t[4]
+    if d[D_PANEL] { return 1 }
+    if before != 0 {
+        draw = micros(d,rendered-first)
+        show = micros(d,end-rendered)
+        sample(t,hg_counts(s),draw,show)
+        hg_record(d[D_STATS],t,draw,show)
+    }
+    if before != 0 or not (d[D_LEFT] or d[D_RIGHT] or d[D_FRESH]) { hg_next(t) }
+    d[D_FRESH] = 0
+    if before != 0 and t[4] == 0 {
+        log("Heliograph: test complete\n")
+        d[D_DIRTY] = 1
+        return 2
+    }
+    if before == 0 { delay(25-micros(d,end-start)/1000) }
+    return 1
+}
+fn test_window(d,s,t) {
+    if not os_test_event(d) { return 20 }
+    for i in 0 .. 30 {
+        if not pump(d,t) { return 21 }
+        if t[2] == 1 { break }
+        delay(3)
+    }
+    if t[2] != 1 { return 22 }
+    if not os_readback(d,redraw(d,s,t)) { return 23 }
+    apply_key(d,t,'t')
+    if not d[D_PANEL] or not os_readback(d,redraw(d,s,t)) { return 30 }
+    apply_key(d,t,pointing(d,t,230,123))
+    if d[D_PANEL] { return 31 }
+    for m in 0 .. 6 {
+        hg_key(t,'1'+m)
+        if not os_readback(d,redraw(d,s,t)) { return 24+m }
+    }
+    put("PASS Heliograph event, timing panel, six views and display readback\n")
+    return 0
+}
+fn main() {
+    host(6,16,host(6,13,5))
+    s = hg_open(host(6,13,4))
+    t = hg_state()
+    d = desktop()
+    test = os_flag("--self-test")
+    auto = os_flag("--benchmark") or os_flag("--resolutions")
+    if os_flag("--benchmark") { hg_key(t,'b') }
+    if os_flag("--resolutions") { hg_key(t,'r') }
+    if not os_open(d,test) {
+        log("Heliograph: could not open the display\n")
+        return 10
+    }
+    result = 0
+    if test { result = test_window(d,s,t) }
+    else {
+        log("Heliograph ready\n")
+        loop {
+            status = tick(d,s,t)
+            if status < 0 { result = 11 break }
+            if status == 0 or (status == 2 and auto) { break }
+        }
+    }
+    os_close(d)
+    return result
+}

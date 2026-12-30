@@ -1,0 +1,101 @@
+use results
+# Replay a validated B + R serial log into an expected T panel. Find ranks
+# by counting the smaller and equal samples, independent of hg_record's sort.
+# Only the drawing function is reused. Run check-log.txt before this check.
+fn tb_rank(values,k) {
+    for i in 0 .. len(values) {
+        v = values[i]
+        lower = 0
+        equal = 0
+        for j in 0 .. len(values) {
+            lower += values[j] < v
+            equal += values[j] == v
+        }
+        if lower <= k and k < lower+equal { return v }
+    }
+    stop("Missing rank")
+}
+fn tb_stat(row, metric, values) {
+    n = len(values)
+    lo = tb_rank(values,n/2-1)
+    hi = tb_rank(values,n/2)
+    set8(row,metric*8,(lo+hi)/2)
+    if metric == 2 {
+        set8(row,24,tb_rank(values,n-1-n/20))
+        set8(row,32,tb_rank(values,n-1))
+    }
+}
+fn tb_values(line, series, index) {
+    i = 0
+    field = 0
+    while i < len(line) {
+        j = find(line,32,i)
+        item = line[i:j]
+        k = find(item,'=',0)
+        name = item[0:k]
+        if name == "render_us" or name == "present_us" or name == "total_us" {
+            if field > 2 or k >= len(item) { stop("Unexpected timing data") }
+            series[field][index] = number(item[k+1:len(item)])
+            field += 1
+        }
+        i = j+1
+    }
+    if field != 3 { stop("Missing timing data") }
+}
+fn tb_extract(logs, report, prefix, n) {
+    s = list(3)
+    for i in 0 .. 3 { s[i] = list(n-2) }
+    at = 0
+    count_ = 0
+    while at < len(logs) {
+        end = find(logs,10,at)
+        line = logs[at:end]
+        at = end+1
+        if len(line) < len(prefix) or line[0:len(prefix)] != prefix { continue }
+        if count_ >= n*6 { stop("Unexpected extra frame") }
+        sample = count_%n
+        if sample >= 2 { tb_values(line,s,sample-2) }
+        if sample == n-1 {
+            j = count_/n*40
+            row = report[1][j:j+40]
+            for i in 0 .. 3 { tb_stat(row,i,s[i]) }
+        }
+        count_ += 1
+    }
+    if count_ != n*6 { stop("Not a complete run") }
+}
+# The table keeps microsecond precision even though the on-screen panel
+# rounds each metric to the nearest 0.01 ms.
+fn tb_table(report) {
+    for i in 0 .. 6 {
+        put(hg_report_label(i,report[0]))
+        for j in 0 .. 5 {
+            put(join("\t",decimal(get8(report[1],40*i+8*j))))
+        }
+        put("\n")
+    }
+}
+fn main(logs, selection) {
+    report = hg_stats()
+    if selection == "summary" {
+        put("sample\trender_p50_us\tpresent_p50_us\ttotal_p50_us\ttotal_p95_us\ttotal_max_us\n")
+        report[0] = 1
+        tb_extract(logs,report,"HFRAME ",42)
+        tb_table(report)
+        report[0] = 2
+        tb_extract(logs,report,"HRES ",12)
+        tb_table(report)
+        return 0
+    }
+    if selection == "B" {
+        report[0] = 1
+        tb_extract(logs,report,"HFRAME ",42)
+    } else if selection == "R" {
+        report[0] = 2
+        tb_extract(logs,report,"HRES ",12)
+    } else { stop("Choose B, R or summary") }
+    frame = bytes(640*360*4)
+    hg_panel(report,frame)
+    put(frame)
+    return 0
+}

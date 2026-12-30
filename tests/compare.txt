@@ -1,0 +1,106 @@
+use scene, fixture, controls
+
+# Compare complete pre-HUD color and depth planes and all nine counters against
+# independently rendered PCP-OS frames. No clock, subprocess or file powers needed.
+const FRAME_BYTES = 921600
+data SEQUENCE = "152364"
+data EXTRA_ANGLES =  aa 01 aa 01 00 00 ff 03 00 01 00 02 00 03 4b 00 9d 03
+data EXTRA_MATS = 01 02 01 02 02 01 00 00 01
+data FIELDS = "mode\tangle\tmaterial\tsource\tsubmitted\tculled\tvertices\trasterized\tsampled\tvisible_writes\tcovered\twrites\tcolor_sha256\tdepth_sha256"
+
+fn expected(row, r) {
+    k = row%51
+    mode = SEQUENCE[row/51]-'0'
+    angle = 426+k*7
+    mat = 0
+    if k >= 42 {
+        angle = get2(EXTRA_ANGLES, 2*(k-42))
+        mat = EXTRA_MATS[k-42]
+    }
+    if r[0] != mode or r[1] != angle or r[2] != mat {
+        stop("Wrong pose at reference row ", decimal(row+1))
+    }
+}
+fn one(s, row, line, all) {
+    r = columns(line)
+    expected(row, r)
+    # An initial frame, wrap boundaries and all three materials per mode.
+    if not all and row%51 != 0 and row%51 != 44 and row%51 != 45 { return 0 }
+    t = hg_state()
+    for i in 0 .. 3 { t[i] = r[i] }
+    p = hg_render(s,t)
+    counts = hg_counts(s)
+    tag = join("Mode ",decimal(r[0])," angle ",decimal(r[1])," material ",decimal(r[2]))
+    if len(p) != 2*FRAME_BYTES { stop(tag, " expected 640 x 360") }
+    verify_planes(p,counts,r,tag)
+    return 1
+}
+fn frames(s, tab, all) {
+    at = find(tab, 10, 0)
+    if no_cr(tab[0:at]) != FIELDS { stop("Reference header mismatch") }
+    at += 1
+    n = 0
+    for i in 0 .. 306 {
+        if at >= len(tab) { stop("Reference truncated at row ",decimal(i+1)) }
+        end = find(tab,10,at)
+        n += one(s, i, no_cr(tab[at:end]), all)
+        at = end+1
+    }
+    if at < len(tab) { stop("Unexpected trailing reference rows") }
+    if n != 18+288*all { stop("Incomplete frame pass") }
+    put("PASS  ", decimal(n), " poses, nine counters and both SHA-256 plane digests per pose\n")
+}
+fn abs_diff(a,b) {
+    if a >= b { return a-b }
+    return b-a
+}
+fn masked(p, i) {
+    if get4(p, FRAME_BYTES+i) == 0 { return 0 }
+    return get4(p, i)
+}
+fn pair(s, t, totals) {
+    t[0] = 4
+    a = join(hg_render(s,t))
+    full = get4(hg_counts(s),4)
+    t[0] = 6
+    b = hg_render(s,t)
+    counts = hg_counts(s)
+    if full != 1179648 or full != get4(counts,0) or get4(counts,4) >= full/6 {
+        stop("Gallery source or submission budget failed")
+    }
+    # PCP-OS compares geometry against a zero background. Reconstruct it using
+    # the depth plane so the studio backplate never enters the denominator.
+    for j in 0 .. 230400 {
+        x = masked(a,j*4)
+        y = masked(b,j*4)
+        if (x | y) == 0 { continue }
+        totals[0] = totals[0]+1
+        totals[1] = totals[1]+(x == 0 or y == 0)
+        for k in 0 .. 3 {
+            totals[2] = totals[2]+abs_diff((x >> (k*8)) & 255, (y >> (k*8)) & 255)
+        }
+    }
+}
+fn quality(s) {
+    totals = list(3)
+    for i in 0 .. 3 { totals[i] = 0 }
+    t = hg_state()
+    for i in 0 .. 6 { t[1] = 426+42*i pair(s,t,totals) }
+    u = totals[0] f = totals[1] e = totals[2]
+    if u == 0 or f*100 >= u*10 or e >= u*3*35 { stop("PCP-OS adaptive error budget exceeded") }
+    if u != 553946 or f != 9129 or e != 13326415 {
+        stop("Adaptive aggregate mismatch. Union ",decimal(u),", outline ",decimal(f),", RGB sum ",decimal(e))
+    }
+    put("PASS  six adaptive comparisons. Union ",decimal(u),", outline ",decimal(f),", absolute RGB sum ",decimal(e),"\n")
+}
+fn main(pack, table, scope) {
+    if kind(scope) != 2 or (scope != "smoke" and scope != "all") {
+        stop("Supply the asset pack, reference.tsv and =smoke or =all")
+    }
+    digest_test()
+    controls()
+    s = hg_open(pack)
+    frames(s, table, scope == "all")
+    quality(s)
+    return 0
+}

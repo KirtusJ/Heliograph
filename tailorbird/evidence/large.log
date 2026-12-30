@@ -1,0 +1,13 @@
+0.00 image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+9.56 desktop
+12.51 ready 183677
+12.57 spc HELIOGRAPH scene=1 angle=474 material=0 paused=1 test=0
+12.66 m HELIOGRAPH scene=1 angle=474 material=1 paused=1 test=0
+13.87 screendump studio 2560 1440
+13.96 6 HELIOGRAPH scene=6 angle=474 material=1 paused=1 test=0
+15.08 screendump maximize 2560 1440
+16.36 screendump snap 2560 1440
+16.55 5 HELIOGRAPH scene=5 angle=474 material=1 paused=1 test=0
+17.78 screendump restored 2560 1440
+17.84 esc HELIOGRAPH exit
+18.44 PASS large

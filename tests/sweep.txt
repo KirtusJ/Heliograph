@@ -1,0 +1,39 @@
+use probe, fixture
+
+# The first five targets use the original PCP-OS renderer. The 4K target
+# uses an independent build in which only the focal-length limit is raised.
+data SIZES = 80 02 68 01 00 05 d0 02 80 07 38 04 00 0a a0 05 00 0a 40 06 00 0f 70 08
+data HEADER = "width\theight\tframe\tsource\tsubmitted\tculled\tvertices\trasterized\tsampled\tvisible_writes\tcovered\twrites\tcolor_sha256\tdepth_sha256"
+fn verify_step(s, step, line, all) {
+    r = columns(line)
+    w = get2(SIZES,step/12*4)
+    h = get2(SIZES,step/12*4+2)
+    if r[0] != w or r[1] != h or r[2] != step%12 { stop("Wrong dimensions or sample at step ",decimal(step)) }
+    if not all and step%12 != 0 { return 0 }
+    p = hg_probe(s,step)
+    tag = join(decimal(w)," x ",decimal(h)," frame ",decimal(step%12))
+    if len(p) != w*h*8 { stop(tag, " frame size mismatch") }
+    verify_planes(p,hg_counts(s),r,tag)
+    return 1
+}
+fn main(pack, table, scope) {
+    if kind(scope) != 2 or (scope != "smoke" and scope != "all") {
+        stop("Supply the asset pack, resolution.tsv and =smoke or =all")
+    }
+    digest_test()
+    s = hg_open(pack)
+    at = find(table,10,0)
+    if no_cr(table[0:at]) != HEADER { stop("Resolution header mismatch") }
+    at += 1
+    n = 0
+    for i in 0 .. 72 {
+        if at >= len(table) { stop("Resolution reference truncated at step ",decimal(i)) }
+        end = find(table,10,at)
+        n += verify_step(s,i,no_cr(table[at:end]),scope == "all")
+        at = end+1
+    }
+    if at < len(table) { stop("Unexpected trailing resolution rows") }
+    if n != 6+66*(scope == "all") { stop("Incomplete resolution pass") }
+    put("PASS  ",decimal(n*5/6)," original and ",decimal(n/6)," 4K extension frames, nine counters and both plane digests each\n")
+    return 0
+}

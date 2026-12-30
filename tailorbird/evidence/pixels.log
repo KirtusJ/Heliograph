@@ -1,0 +1,69 @@
+0.00 image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+10.41 desktop
+13.22 screendump launcher 1280 800
+14.34 ready 203407
+14.43 spc HELIOGRAPH scene=1 angle=428 material=0 paused=1 test=0
+15.65 screendump gold 1280 800
+15.70 m HELIOGRAPH scene=1 angle=428 material=1 paused=1 test=0
+17.18 screendump jade 1280 800
+17.24 m HELIOGRAPH scene=1 angle=428 material=2 paused=1 test=0
+18.82 screendump titanium 1280 800
+18.87 m HELIOGRAPH scene=1 angle=428 material=0 paused=1 test=0
+20.04 screendump gold-again 1280 800
+20.09 right HELIOGRAPH scene=1 angle=432 material=0 paused=1 test=0
+21.26 screendump right 1280 800
+21.31 left HELIOGRAPH scene=1 angle=428 material=0 paused=1 test=0
+22.46 screendump left 1280 800
+22.56 2 HELIOGRAPH scene=2 angle=428 material=0 paused=1 test=0
+23.76 screendump mode-2 1280 800
+23.90 3 HELIOGRAPH scene=3 angle=428 material=0 paused=1 test=0
+25.04 screendump mode-3 1280 800
+25.56 4 HELIOGRAPH scene=4 angle=428 material=0 paused=1 test=0
+26.70 screendump mode-4 1280 800
+26.79 5 HELIOGRAPH scene=5 angle=428 material=0 paused=1 test=0
+27.96 screendump mode-5 1280 800
+28.09 6 HELIOGRAPH scene=6 angle=428 material=0 paused=1 test=0
+29.32 screendump mode-6 1280 800
+29.41 b HELIOGRAPH scene=1 angle=426 material=0 paused=1 test=1
+30.62 screendump b-start 1280 800
+30.76 6 HELIOGRAPH scene=6 angle=685 material=0 paused=1 test=0
+31.95 screendump b-stop 1280 800
+32.04 r HELIOGRAPH scene=6 angle=685 material=0 paused=1 test=2
+33.27 screendump r-start 1280 800
+33.40 1 HELIOGRAPH scene=1 angle=685 material=0 paused=1 test=0
+34.53 screendump r-stop 1280 800
+35.58 screendump zoom 1280 800
+36.89 screendump restore 1280 800
+36.94 esc HELIOGRAPH exit
+40.42 ready 203402
+40.47 alt-f4 HELIOGRAPH exit
+40.47 check gold 1 428 0
+40.66 PASS 208000 RGB pixels above the footer
+40.66 check jade 1 428 1
+40.71 PASS 208000 RGB pixels above the footer
+40.71 check titanium 1 428 2
+40.77 PASS 208000 RGB pixels above the footer
+40.77 check gold-again 1 428 0
+40.83 PASS 208000 RGB pixels above the footer
+40.83 check right 1 432 0
+40.88 PASS 208000 RGB pixels above the footer
+40.88 check left 1 428 0
+40.93 PASS 208000 RGB pixels above the footer
+40.93 check mode-2 2 428 0
+40.98 PASS 208000 RGB pixels above the footer
+40.98 check mode-3 3 428 0
+41.07 PASS 208000 RGB pixels above the footer
+41.07 check mode-4 4 428 0
+41.35 PASS 208000 RGB pixels above the footer
+41.35 check mode-5 5 428 0
+41.51 PASS 208000 RGB pixels above the footer
+41.51 check mode-6 6 428 0
+41.63 PASS 208000 RGB pixels above the footer
+41.63 check b-stop 6 685 0
+41.67 PASS 208000 RGB pixels above the footer
+41.67 check r-stop 1 685 0
+41.72 PASS 208000 RGB pixels above the footer
+41.74 PASS 832000 RGB pixels above the footer
+41.76 PASS 208000 RGB pixels above the footer
+41.85 PASS refused wrong material, origin and yaw
+42.45 PASS pixels

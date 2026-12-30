@@ -1,0 +1,16 @@
+use scene
+# Headless rendering. Output is 640 by 360, four bytes B G R 0.
+fn read_arg(v,limit) {
+    if kind(v) != 2 or len(v) == 0 or len(v) > 4 { stop("expected a number") }
+    for i in 0 .. len(v) { if v[i] < '0' or v[i] > '9' { stop("expected digits") } }
+    if number(v) > limit { stop("number out of range") }
+    return number(v)
+}
+fn main(pack,mode,yaw,mat) {
+    t = hg_state()
+    t[0] = read_arg(mode,6) t[1] = read_arg(yaw,1023) t[2] = read_arg(mat,2)
+    s = hg_open(pack)
+    frame = hg_render(s,t)
+    put(frame[0:HG_PIXELS])
+    return 0
+}

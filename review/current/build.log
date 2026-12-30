@@ -1,0 +1,54 @@
+command: 15542 bytes, 98223 of machine code
+rows: 32150 bytes, 295300 of machine code
+scout: 59197 bytes, 520234 of machine code
+check: 37983 bytes, 332174 of machine code
+show: 3388 bytes, 27935 of machine code
+object: 1307 bytes, 14263 of machine code
+call: 6704 bytes, 65520 of machine code
+humboldt: 2394 bytes, 20755 of machine code
+accepted
+hg_wide is left out: it takes more than 3 values
+hg_large is left out: it takes more than 3 values
+hg_shade is left out: it takes more than 3 values
+hg_run is left out: it takes more than 3 values
+hg_run_exact is left out: it takes more than 3 values
+hg_span is left out: it takes more than 3 values
+hg_intersect is left out: it takes more than 3 values
+hg_clip_edge is left out: it takes more than 3 values
+hg_wide is left out: it takes more than 3 values
+hg_large is left out: it takes more than 3 values
+hg_shade is left out: it takes more than 3 values
+hg_run is left out: it takes more than 3 values
+hg_run_exact is left out: it takes more than 3 values
+hg_span is left out: it takes more than 3 values
+hg_intersect is left out: it takes more than 3 values
+hg_clip_edge is left out: it takes more than 3 values
+helio_validate(bytes) -> u64
+helio_draw(bytes in 4s, changed, bytes in 4s, changed, bytes) -> u64
+helio_twice(bytes in 4s, changed, bytes in 4s, u64) -> u64
+app.hb: 9939 bytes
+app.hb: 10756 bytes
+PASS  mesh size, index and radius checks
+PASS  invalid target and transform inputs
+PASS  both shared diagonals, 1,024 pixels each, no gaps or overlaps
+PASS  two depth orders and equal-depth tie
+PASS  three offscreen instances, back face and degenerate triangle
+PASS  nine near-plane and depth interpolation fixtures
+PASS  wide interpolation at focal 4096 and area 68186900791296
+PASS  4096 projections against direct integer division
+PASS  both clipped diagonals match the exact 1138-pixel trapezoid
+PASS  4096-pixel extents on each axis with adjacent sentinel words
+PASS  largest u16 index and 65536 transformed vertices
+PASS  warm-ups, medians, nearest-rank p95, maxima, cancellation, incomplete runs and footer limits
+PASS  both key maps including keypad scenes, arrows, F3/F5 and non-commands
+PASS  H / Space / M and a visible timing sheet after H then T
+PASS  click SCENES during a geometry run started from clean view
+PASS  three swatches, timing link, empty-sheet B, R and Exit
+PASS  held arrows release across panel transitions
+PASS  252 and 72 samples, warmup exclusion, median, P95, maximum, cancellation and report clicks
+PASS Heliograph event, timing panel, six views and display readback
+071b626bbb8adb2b42d82bfa7acff9409b4148a0ee173a730d5c529e3f11d012  Heliograph
+3bb4872767fe792c29a7185a6629ea80bdab88c337018785aae051e1382ad2f9  Heliograph.exe
+0f3818fe0e6560e7bf1e0e2b175d6269b3631f1abf9365fcc66ecae6a8397d42  bin/helio
+0fb0a6cf0d65bd6dd5dd9d124018dc552b2153010de02d2a7fae135c3d7db882  bin/helio.exe
+64f33eb4e65f767fa60828c9974524f05329a9a9f2fb7878c9c75d01ecd26771  bin/render.canary

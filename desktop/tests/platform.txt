@@ -1,0 +1,11 @@
+# Deterministic desktop input. A pending event occupies the first nine
+# bytes of the application's own event buffer. No native API is used.
+fn os_hz(d) { return 1000000 }
+fn os_event(d,t) {
+    e = d[D_EVENT]
+    what = e[0]
+    e[0] = 0
+    if what == 1 or what == 2 { return event_key(d,e[1],what == 1) }
+    if what == 3 { return pointing(d,t,signed(get4(e,1),32),signed(get4(e,5),32)) }
+    return -1
+}

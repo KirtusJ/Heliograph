@@ -1,0 +1,36 @@
+use lab, results
+# Two complete turns, played at the lab's nominal 40 frames per second.
+# Each invocation renders one block of 64 actual frames. Replay the exact
+# same inputs up to the beginning of that block without storing a movie.
+fn commands(t,i) {
+    if i == 144 or i == 288 or i == 432 or i == 880 { hg_key(t,'m') }
+    if i == 288 or i == 800 { hg_key(t,'5') }
+    if i == 432 { hg_key(t,'2') }
+    if i == 512 { hg_key(t,'3') }
+    if i == 592 { hg_key(t,'4') }
+    if i == 672 { hg_key(t,'6') }
+    if i == 960 { hg_key(t,'m') hg_key(t,'m') hg_key(t,'1') }
+}
+fn one_frame(s,t,r,i) {
+    if i >= 800 and i < 960 {
+        p = hg_render(s,t)
+        put(p[0:HG_PIXELS])
+    } else {
+        p = hg_present(s,t)
+        hg_guide(r,t,p)
+        put(p)
+    }
+}
+fn main(pack,block) {
+    first = number(block)
+    if first < 0 or first > 15 or block != decimal(first) { stop("block must be 0 to 15") }
+    s = hg_open(pack)
+    t = hg_state()
+    r = hg_stats()
+    for i in 0 .. (first+1)*64 {
+        commands(t,i)
+        if i >= first*64 { one_frame(s,t,r,i) }
+        hg_next(t)
+    }
+    return 0
+}

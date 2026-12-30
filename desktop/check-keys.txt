@@ -1,0 +1,18 @@
+use keys
+fn main() {
+    for k in 0 .. 256 {
+        v = hg_vk(k)
+        if k >= 97 and k <= 102 {
+            if v != k-48 { stop("keypad scene") }
+        } else if k >= 97 and v != 0 { stop("virtual key leaked into ASCII") }
+    }
+    for i in 0 .. 6 {
+        if hg_vk(49+i) != 49+i or hg_sdl(0x40000059+i) != 49+i or hg_sdl(49+i) != 49+i { stop("scene") }
+    }
+    for i in 0 .. 5 {
+        if hg_vk("BRMTH"[i]) != "brmth"[i] or hg_sdl("brmth"[i]) != "brmth"[i] { stop("letter") }
+    }
+    if hg_sdl(0x40000050) != '<' or hg_sdl(0x4000004f) != '>' or hg_vk(37) != '<' or hg_vk(39) != '>' { stop("arrow") }
+    if hg_vk(27) != 27 or hg_sdl(27) != 27 or hg_vk(32) != 32 or hg_sdl(32) != 32 { stop("escape or space") }
+    put("PASS  both key maps including keypad scenes, arrows, F3/F5 and non-commands\n")
+}

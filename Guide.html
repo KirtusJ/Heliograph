@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Heliograph • Material lab guide</title>
+<link rel="icon" href="guide/Launcher.svg">
+<style>
+:root{color-scheme:dark;--bg:#0e151a;--ink:#f6f4ed;--muted:#b5c2c6;--gold:#ffca6a;--jade:#6bdfc7;--rule:#334349}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.56 "Segoe UI",system-ui,sans-serif}
+main,header,footer{width:min(1110px,92%);margin:auto}
+a{color:var(--jade);text-decoration-thickness:1px;text-underline-offset:4px}
+header,footer{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:22px 0;border-bottom:1px solid var(--rule)}
+header div,nav{display:flex;align-items:center;gap:12px;font-size:15px}
+nav{gap:24px}
+header div{letter-spacing:.12em;font-weight:600}
+header img{width:36px;height:36px}
+nav a{text-decoration:none;color:var(--muted)}
+nav a:hover{color:var(--gold)}
+h1,h2{font-weight:540;line-height:1.04;letter-spacing:-.05em;margin:0 0 22px;text-wrap:balance}
+h1{font-size:clamp(54px,6.8vw,86px)}
+h2{font-size:clamp(34px,4vw,51px)}
+h3{font-size:20px;margin:0 0 7px}
+p{color:var(--muted);margin:0 0 16px;max-width:63ch}
+.tag,figcaption,footer,code,kbd,.hint{font:14px/1.55 Consolas,"Liberation Mono",monospace}
+.tag{color:var(--gold);letter-spacing:.09em;margin:0 0 14px;text-transform:uppercase}
+.hero{display:grid;grid-template-columns:40% 60%;gap:0;align-items:center;padding:56px 0}
+.hero p{max-width:36ch;margin-right:19px}
+.hero figure{text-align:center}
+figure{margin:0}
+figure img{width:100%;display:block;image-rendering:pixelated}
+figcaption{color:var(--muted);padding:12px 0 0}
+section{padding:52px 0;border-bottom:1px solid var(--rule)}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin-top:25px}
+.cols p{font-size:16px}
+code,kbd{color:var(--ink);font-size:.93em}
+kbd{padding:2px 6px;border-radius:4px;border:1px solid #4b5b61;white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:16px}
+th,td{padding:9px 10px 9px 0;border-bottom:1px solid var(--rule);text-align:left}
+td{color:var(--muted)}
+th{font-weight:500;min-width:110px}
+tr:last-child td,tr:last-child th{border-bottom:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:start}
+.compare{margin:30px auto 0;max-width:960px}
+.compare input{width:1px;height:1px;position:absolute;opacity:0}
+.compare label{display:inline-block;padding:8px 17px;cursor:pointer;font-size:15px;font-weight:580;color:var(--muted);border-bottom:3px solid transparent}
+.compare input:checked+label{color:var(--gold);border-color:var(--gold)}
+.compare input:focus-visible+label{outline:2px solid var(--ink)}
+.compare label:hover{background:#1d292f}
+.compare figure{display:none;margin-top:15px}
+#full:checked~.full,#auto:checked~.auto,#map:checked~.map{display:block}
+.compare img{aspect-ratio:16/9;background:#0c1217}
+.hint{color:var(--muted)}
+.hint span{color:#ffbd56}
+.hint strong{color:#68e4ce;font-weight:500}
+footer{border:none;flex-wrap:wrap;color:var(--muted);padding-bottom:40px}
+@media(max-width:800px){.two,.cols,.hero{grid-template-columns:1fr;gap:20px}.hero p{max-width:52ch}.hero,section{padding:34px 0}header{flex-wrap:wrap}header,nav{gap:16px}.compare label{padding:8px 10px}.cols p{margin-bottom:7px}}
+@media(max-width:410px){.compare label{padding:7px;font-size:14px}th{min-width:92px}td{font-size:15px}nav{font-size:14px}}
+@media print{body{background:white;--ink:black;--muted:#293940;--gold:#684800;--jade:#125747}nav,.compare label{display:none}.compare figure{display:block;break-inside:avoid}.compare img{max-width:580px}section{padding:18px 0}.hero{padding:18px 0}}
+</style>
+</head>
+<body>
+<header><div><img alt="" src="guide/Launcher.svg">HELIOGRAPH</div>
+<nav aria-label="Guide"><a href="#start">Start</a><a href="#keys">Controls</a><a href="#detail">Detail study</a><a href="#timing">Timing</a></nav></header>
+<main>
+<section class="hero">
+<div><p class="tag">Material lab &nbsp; / &nbsp; x86-64</p>
+<h1>Heliograph</h1>
+<p>Watch a highlight travel over a torus knot. Pause the rotation, change the material, then compare the same shape at three mesh densities.</p>
+<a href="#start">Open the lab on your system ↓</a></div>
+<figure><img src="guide/Clean.png" alt="A gold torus knot rendered in the studio against a charcoal backdrop"><figcaption>Mode 5 &nbsp;·&nbsp; 49,152 triangles &nbsp;·&nbsp; Gold</figcaption></figure>
+</section>
+<section id="start">
+<p class="tag">01 &nbsp; / &nbsp; Start</p><h2>Open the lab</h2>
+<p>Extract the archive first. This offline guide uses images from the renderer. Launch the executable to rotate the scene in real time.</p>
+<div class="cols">
+<div><h3>Windows</h3><p>Open <code>Heliograph.exe</code>. The unsigned x64 program includes the meshes and lighting. The Windows tests ran under Wine 10. Native Windows still needs a trial.</p></div>
+<div><h3>Linux</h3><p>Run <code>./Heliograph</code> from the extracted directory. The app uses SDL2. If the archive lost its execute bits, run <code>chmod +x Heliograph bin/helio</code>.</p></div>
+<div><h3>Tailorbird OS</h3><p>Boot the separate live image using its QEMU instructions. Press <kbd>Super</kbd>, type Heliograph and press <kbd>Enter</kbd>. The guest has its own launcher entry.</p></div>
+</div>
+</section>
+<section id="keys">
+<p class="tag">02 &nbsp; / &nbsp; Controls</p><h2>Hold the angle fixed</h2>
+<div class="two">
+<div><p>Press <kbd>Space</kbd> and then <kbd>M</kbd>. The geometry stays still while the surface changes. Compare the reflected studio panels on jade and titanium.</p>
+<figure><img src="guide/Jade.png" alt="Jade material and its selected swatch in the full studio"><figcaption>Click a swatch in either studio to select it.</figcaption></figure></div>
+<table aria-label="Keyboard shortcuts">
+<tr><th>1 &nbsp; / &nbsp; 5</th><td>Studio at medium or full detail</td></tr>
+<tr><th>2 &nbsp; 3 &nbsp; 4</th><td>Gallery at low, medium or full detail</td></tr>
+<tr><th>6</th><td>Adaptive detail for each of 24 knots</td></tr>
+<tr><th>M</th><td>Gold, jade or titanium</td></tr>
+<tr><th>Space</th><td>Pause or resume rotation</td></tr>
+<tr><th>← &nbsp; →</th><td>Step left or right</td></tr>
+<tr><th>H</th><td>Toggle labels on Windows and Linux</td></tr>
+<tr><th>B &nbsp; / &nbsp; R</th><td>Test geometry or resolution</td></tr>
+<tr><th>T</th><td>Show timing help or the last complete run</td></tr>
+<tr><th>Esc</th><td>Exit the lab</td></tr></table>
+</div></section>
+<section id="detail"><p class="tag">03 &nbsp; / &nbsp; Detail study</p><h2>What changes at a distance?</h2>
+<div class="two"><p>At angle 426, the full gallery submits 1,179,648 triangles. Adaptive detail submits 67,584. The renderer picks a mesh for each knot from its distance and the projected error of the coarser surface.</p>
+<p>Switch between these renders at the same angle. Watch the contour of the large gold knot on the left and the narrow white highlights in the back row. The difference map marks each affected pixel.</p></div>
+<div class="compare" role="radiogroup" aria-label="Compare gallery renders">
+<input id="full" name="view" type="radio" checked><label for="full">Full detail</label>
+<input id="auto" name="view" type="radio"><label for="auto">Adaptive</label>
+<input id="map" name="view" type="radio"><label for="map">Difference</label>
+<figure class="full"><img src="guide/Mode4.png" alt="Four rows of knots rendered at full detail"><figcaption>Mode 4 &nbsp;·&nbsp; 24 dense meshes &nbsp;·&nbsp; 1,179,648 submitted triangles</figcaption></figure>
+<figure class="auto"><img src="guide/Mode6.png" alt="The same 24 knots at adaptive detail"><figcaption>Mode 6 &nbsp;·&nbsp; 67,584 submitted triangles &nbsp;·&nbsp; 94.27% fewer at this pose</figcaption></figure>
+<figure class="map"><img src="guide/Difference.png" alt="Coverage changes highlighted in amber and color differences in teal"><figcaption class="hint"><span>Amber</span> marks 1,548 pixels covered by only one render. <strong>Teal</strong> brightens with the largest channel difference, saturating at 64. Dark pixels match in color or are background.</figcaption></figure>
+</div></section>
+<section id="timing"><p class="tag">04 &nbsp; / &nbsp; Timing</p><h2>Read a completed test</h2>
+<div class="two">
+<div><p>Press <kbd>B</kbd> to run six scenes or <kbd>R</kbd> to render six sizes through 3840 × 2160. Keep the lab focused until the usual view returns. Press <kbd>T</kbd> to inspect the result.</p>
+<p>Scene keys cancel a test and preserve the previous report. The resolution test fits each image to your window and leaves the monitor settings alone.</p></div>
+<div><p>Each row omits two warm-ups. Draw and show are timed separately. Total is their sum per frame. The three medians need not add up. P95 uses nearest rank, so with ten retained frames it equals the maximum.</p>
+<p>The panel excludes input, logging and the wait between frames. Results describe that run on that system. See <a href="desktop/README.md">measurement notes</a> for the log format.</p></div>
+</div></section>
+</main>
+<footer><span>Heliograph &nbsp; / &nbsp; Canary renderer · Humboldt host</span><a href="README.md">Read the release notes</a><a href="notices/Origin.md">Source and notices</a></footer>
+</body>
+</html>

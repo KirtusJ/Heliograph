@@ -1,0 +1,83 @@
+Heliograph staged. Build the image with tools/make.sh.
+command: 15542 bytes, 98223 of machine code
+rows: 32150 bytes, 295300 of machine code
+scout: 59197 bytes, 520234 of machine code
+check: 37983 bytes, 332174 of machine code
+show: 3388 bytes, 27935 of machine code
+object: 1307 bytes, 14263 of machine code
+call: 6704 bytes, 65520 of machine code
+humboldt: 2394 bytes, 20755 of machine code
+fill_row is left out: it takes more than 3 values
+veil_row is left out: it takes more than 3 values
+ink_row is left out: it takes more than 3 values
+ghost_row is left out: it takes more than 3 values
+swap_row is left out: it takes more than 3 values
+dark_row is left out: it takes more than 3 values
+hg_wide is left out: it takes more than 3 values
+hg_large is left out: it takes more than 3 values
+hg_shade is left out: it takes more than 3 values
+hg_run is left out: it takes more than 3 values
+hg_run_exact is left out: it takes more than 3 values
+hg_span is left out: it takes more than 3 values
+hg_intersect is left out: it takes more than 3 values
+hg_clip_edge is left out: it takes more than 3 values
+line_end is left out: it needs something of its values
+outside is left out: it takes more than 3 values
+one_line is left out: it takes more than 3 values
+alike is left out: it takes more than 3 values
+row is left out: it takes more than 3 values
+mark is left out: it takes more than 3 values
+mc_part is left out: it takes more than 3 values
+mc_push_part is left out: it takes more than 3 values
+mc_joint is left out: it takes more than 3 values
+mc_dab_row is left out: it takes more than 3 values
+mc_corner is left out: it takes more than 3 values
+mc_between is left out: it takes more than 3 values
+mc_covered is left out: it takes more than 3 values
+mc_hue_of is left out: it takes more than 3 values
+mc_middle is left out: it takes more than 3 values
+mc_near is left out: it takes more than 3 values
+mc_z_count is left out: it takes more than 3 values
+mc_z_order is left out: it takes more than 3 values
+mc_z_same is left out: it takes more than 3 values
+mc_z_fill is left out: it takes more than 3 values
+mc_z_table is left out: it takes more than 3 values
+mc_z_again is left out: it takes more than 3 values
+mc_j_finer is left out: it takes more than 3 values
+mc_j_over is left out: it takes more than 3 values
+mc_j_eight is left out: it takes more than 3 values
+mc_j_column is left out: it needs something of its values
+mc_j_one is left out: it takes more than 3 values
+mc_lz_find is left out: it takes more than 3 values
+mc_half_row is left out: it takes memory whose length is neither a number nor simply its next input
+mc_j_to_waves is left out: it takes more than 3 values
+mc_j_block_of is left out: it takes more than 3 values
+mc_j_put is left out: it takes more than 3 values
+mc_j_say is left out: it takes more than 3 values
+row4k is left out: it takes memory whose length is neither a number nor simply its next input
+row5k is left out: it takes memory whose length is neither a number nor simply its next input
+row6k is left out: it takes memory whose length is neither a number nor simply its next input
+row80 is left out: it takes memory whose length is neither a number nor simply its next input
+dots is left out: it takes memory whose length is neither a number nor simply its next input
+adds is left out: it takes memory whose length is neither a number nor simply its next input
+recall is left out: it takes a fraction
+ex is left out: it takes a fraction
+all4k is left out: it takes memory whose length is neither a number nor simply its next input
+all5k is left out: it takes memory whose length is neither a number nor simply its next input
+all6k is left out: it takes memory whose length is neither a number nor simply its next input
+all80 is left out: it takes memory whose length is neither a number nor simply its next input
+squares is left out: it gives a fraction
+scaled is left out: it takes memory whose length is neither a number nor simply its next input
+shrunk is left out: it takes a fraction
+sine is left out: it takes a fraction
+softplus is left out: it takes a fraction
+small is left out: it gives a fraction
+one_more is left out: it takes more than 3 values
+72555d4b6459f87b0700b41a711f69415c3808ac67cc08f8fb38b3df684fcb71  made.iso
+cbe3317f1a165371f5e2e5a55aed8edb7abad4cf4de0f256d80690a2eaf6f2dd  kernel.canary
+helio_validate(bytes) -> u64
+helio_draw(bytes in 4s, changed, bytes in 4s, changed, bytes) -> u64
+helio_twice(bytes in 4s, changed, bytes in 4s, u64) -> u64
+guest-build/check/program.hb: 13096 bytes
+PASS Heliograph in boot image, 13096 HB03 bytes, 134145 EH02 bytes, nine inputs and two manifest additions
+Built guest-build/os/made.iso

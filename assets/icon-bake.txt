@@ -1,0 +1,32 @@
+# Stage this file beside Tailorbird OS 2.0 lib/{icon,draw,font}.txt.
+# Reuse the actual launcher painter. Two backgrounds recover coverage for
+# antialiasing along the rounded edge and a transparent desktop icon.
+use icon
+fn straight(c,a) {
+    x = (255*c+a/2)/a
+    if x > 255 { return 255 }
+    return x
+}
+fn size(d,n) {
+    b = bytes(n*n*4)
+    w = bytes(n*n*4)
+    for i in 0 .. n*n { set4(w,4*i,0xffffff) }
+    icon(canvas(b,n,n,n),d,box(0,0,n,n))
+    icon(canvas(w,n,n,n),d,box(0,0,n,n))
+    for i in 0 .. n*n {
+        a = 255 - w[4*i] + b[4*i]
+        if a > 0 {
+            for j in 0 .. 3 { b[4*i+j] = straight(b[4*i+j],a) }
+            b[4*i+3] = a
+        }
+    }
+    put(b)
+}
+fn main(d) {
+    size(d,16)
+    size(d,32)
+    size(d,48)
+    size(d,64)
+    size(d,128)
+    return 0
+}

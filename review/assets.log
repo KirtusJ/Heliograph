@@ -1,0 +1,4 @@
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo:rerun-if-changed=build.rs
+e94972a31f332bf4249c3b1eb19f44c6102c131226526d5a2f758e5c4bb93897  assets/heliograph.pack
+f79c19d06766df2811525986fa505b445f802fe5c6fe60fe905e78794677af12  assets/icons.bgra

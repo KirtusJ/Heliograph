@@ -1,0 +1,47 @@
+0.00 image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+8.99 desktop
+11.75 ready 203407
+11.80 spc HELIOGRAPH scene=1 angle=510 material=0 paused=1 test=0
+11.85 esc HELIOGRAPH exit
+15.08 ready 203407
+15.13 spc HELIOGRAPH scene=1 angle=520 material=0 paused=1 test=0
+15.18 esc HELIOGRAPH exit
+18.39 ready 203407
+18.44 spc HELIOGRAPH scene=1 angle=520 material=0 paused=1 test=0
+18.50 esc HELIOGRAPH exit
+21.69 ready 203407
+21.77 spc HELIOGRAPH scene=1 angle=500 material=0 paused=1 test=0
+21.83 esc HELIOGRAPH exit
+25.02 ready 203407
+25.08 spc HELIOGRAPH scene=1 angle=500 material=0 paused=1 test=0
+25.13 esc HELIOGRAPH exit
+28.37 ready 203407
+28.42 spc HELIOGRAPH scene=1 angle=516 material=0 paused=1 test=0
+28.48 esc HELIOGRAPH exit
+31.65 ready 203407
+31.71 spc HELIOGRAPH scene=1 angle=524 material=0 paused=1 test=0
+31.80 esc HELIOGRAPH exit
+34.99 ready 203406
+35.04 spc HELIOGRAPH scene=1 angle=502 material=0 paused=1 test=0
+35.10 esc HELIOGRAPH exit
+38.25 ready 203406
+38.30 spc HELIOGRAPH scene=1 angle=482 material=0 paused=1 test=0
+38.36 esc HELIOGRAPH exit
+41.55 ready 203406
+41.60 spc HELIOGRAPH scene=1 angle=526 material=0 paused=1 test=0
+41.65 esc HELIOGRAPH exit
+44.81 ready 203406
+44.81 launches 11 delta_pages 1 end_minus_start -1
+44.86 b HELIOGRAPH scene=1 angle=426 material=0 paused=0 test=1
+49.02 screendump other 1280 800
+52.02 frames across 3s unfocused 8 8
+52.12 resumed
+62.44 1 HELIOGRAPH scene=1 angle=447 material=0 paused=0 test=0
+64.44 mode 4 interrupt, frames before/accepted/after 2s 212 213 213
+65.65 screendump after-cancel 1280 800
+65.74 r HELIOGRAPH scene=1 angle=649 material=0 paused=0 test=2
+78.22 6 HELIOGRAPH scene=6 angle=649 material=0 paused=0 test=0
+80.24 4K interrupt, frames before/accepted/after 2s 62 63 63
+81.36 screendump after-4k-cancel 1280 800
+81.42 esc HELIOGRAPH exit
+82.02 PASS stress

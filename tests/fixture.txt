@@ -1,0 +1,45 @@
+use digest
+
+fn no_cr(line) {
+    n = len(line)
+    if n > 0 and line[n-1] == 13 { n -= 1 }
+    return line[0:n]
+}
+fn columns(line) {
+    values = list(14)
+    start = 0
+    for i in 0 .. 14 {
+        end = find(line, 9, start)
+        if end == start or (end == len(line)) != (i == 13) { stop("Malformed reference row") }
+        v = line[start:end]
+        if i < 12 {
+            if decimal(number(v)) != v { stop("Invalid decimal in reference") }
+            values[i] = number(v)
+        } else {
+            if len(v) != 64 { stop("Expected a SHA-256 digest") }
+            values[i] = v
+        }
+        start = end+1
+    }
+    return values
+}
+fn digest_test() {
+    if fixture_digest("abc") != "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad" {
+        stop("Digest helper self-check failed")
+    }
+}
+fn verify_planes(p,counts,r,tag) {
+    size = len(p)/2
+    if size == 0 { stop(tag," empty frame") }
+    if len(p) != size*2 or len(counts) != 36 { stop(tag, " target layout mismatch") }
+    for i in 0 .. 9 {
+        n = get4(counts,i*4)
+        if n != r[i+3] {
+            stop(tag, " counter ",decimal(i)," expected ",decimal(r[i+3])," got ",decimal(n))
+        }
+    }
+    color = fixture_digest(p[0:size])
+    if color != r[12] { stop(tag, " color expected ",r[12]," got ",color) }
+    depth = fixture_digest(p[size:size*2])
+    if depth != r[13] { stop(tag, " depth expected ",r[13]," got ",depth) }
+}

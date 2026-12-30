@@ -1,0 +1,164 @@
+use controller
+
+# This suite enters through pump(), the same dispatcher as the desktop.
+# Window system key codes, actual clock readings and the display backend
+# are checked separately by the native tests.
+fn assert_value(name,got,want) {
+    if got != want { stop(name," expected ",decimal(want)," got ",decimal(got)) }
+}
+fn press(d,t,key) {
+    e = d[D_EVENT]
+    e[0] = 1 e[1] = key
+    return pump(d,t)
+}
+fn click(d,t,x,y) {
+    e = d[D_EVENT]
+    e[0] = 3 set4(e,1,x) set4(e,5,y)
+    return pump(d,t)
+}
+fn open_sheet(d,s,t) {
+    assert_value("panel is open",d[D_PANEL],1)
+    expected = bytes(HG_PIXELS)
+    hg_panel(d[D_STATS],expected)
+    assert_value("report drawn over clean view",redraw(d,s,t) == expected,1)
+}
+fn clean_controls(s) {
+    d = desktop()
+    t = hg_state()
+    normal = join(redraw(d,s,t))
+    press(d,t,'h')
+    clean = join(redraw(d,s,t))
+    assert_value("H hides HUD",normal != clean,1)
+    assert_value("clean view matches raw render",clean == hg_render(s,t)[0:HG_PIXELS],1)
+    press(d,t,' ')
+    assert_value("hold in clean view",t[3],1)
+    press(d,t,'m')
+    assert_value("cycle material in clean view",t[2],1)
+    assert_value("changed clean pixels",clean != redraw(d,s,t),1)
+    press(d,t,' ')
+    assert_value("resume in clean view",t[3],0)
+    press(d,t,'t')
+    open_sheet(d,s,t)
+    press(d,t,'t')
+    assert_value("T returns to lab",d[D_PANEL],0)
+    put("PASS  H / Space / M and a visible timing sheet after H then T\n")
+}
+fn bench_footer(s) {
+    d = desktop()
+    t = hg_state()
+    press(d,t,'h')
+    press(d,t,'b')
+    assert_value("benchmark from clean view",t[4],1)
+    # The benchmark forces the HUD on. Its scene control must work.
+    view = redraw(d,s,t)
+    assert_value("visible B footer",get4(view,(350*640+2)*4),HG_INK)
+    click(d,t,48,350)
+    assert_value("footer cancels benchmark",t[4],0)
+    assert_value("footer selects next scene",t[0],2)
+    put("PASS  click SCENES during a geometry run started from clean view\n")
+}
+fn controls(s) {
+    d = desktop()
+    t = hg_state()
+    for i in 0 .. 3 {
+        click(d,t,27+20*i,126)
+        assert_value("material swatch",t[2],i)
+    }
+    click(d,t,534,336)
+    open_sheet(d,s,t)
+    click(d,t,48,83)
+    assert_value("B label starts geometry",t[4],1)
+    assert_value("B closes report",d[D_PANEL],0)
+    press(d,t,'1')
+    press(d,t,'t')
+    click(d,t,48,153)
+    assert_value("R label starts resolution",t[4],2)
+    assert_value("R closes report",d[D_PANEL],0)
+    press(d,t,'2')
+    press(d,t,'t')
+    assert_value("empty sheet exit",click(d,t,594,337),0)
+    put("PASS  three swatches, timing link, empty-sheet B, R and Exit\n")
+}
+fn arrows(key,slot,want) {
+    d = desktop()
+    t = hg_state()
+    press(d,t,key)
+    assert_value("arrow down",d[slot],1)
+    assert_value("initial manual rotation",t[1],want)
+    press(d,t,'t')
+    assert_value("panel releases arrow",d[slot],0)
+    assert_value("panel clears fresh event",d[D_FRESH],0)
+    press(d,t,key)
+    assert_value("arrow inside panel cannot latch",d[slot],0)
+    press(d,t,'t')
+    pump(d,t)
+    assert_value("angle stable after closing panel",t[1],want)
+}
+
+# Two deliberately large warmups. The remaining times are a permutation
+# of a linear sequence, so expected quantiles follow directly by rank.
+fn timed_run(d,t,kind_) {
+    n = 42
+    key = 'b'
+    if kind_ == 2 { n = 12 key = 'r' }
+    press(d,t,key)
+    for i in 0 .. 6*n {
+        j = i%n
+        if j < 2 { j = 9000 }
+        else { j = 2+(j-2)*7%(n-2) }
+        draw = 1000+2*j+i/n*100
+        show = 2000+4*j
+        done = hg_record(d[D_STATS],t,draw,show)
+        assert_value("only final sample completes report",done,i+1 == 6*n)
+        hg_next(t)
+    }
+    r = d[D_STATS]
+    assert_value("report kind",r[0],kind_)
+    for row in 0 .. 6 {
+        a = row*40
+        base = row*100
+        high = n-3
+        if n == 12 { high = 11 }
+        assert_value("draw median",get8(r[1],a),1000+base+n+1)
+        assert_value("show median",get8(r[1],a+8),2000+2*(n+1))
+        assert_value("total median",get8(r[1],a+16),3000+base+3*(n+1))
+        assert_value("nearest rank P95",get8(r[1],a+24),3000+base+6*high)
+        assert_value("maximum",get8(r[1],a+32),3000+base+6*(n-1))
+    }
+}
+fn results(s,kind_) {
+    d = desktop()
+    t = hg_state()
+    timed_run(d,t,kind_)
+    r = d[D_STATS]
+    prior = join(r[1])
+    # Incomplete and discontinuous runs must leave the complete report.
+    press(d,t,'b')
+    hg_record(r,t,777,888)
+    hg_next(t)
+    hg_next(t)
+    assert_value("missing sample",hg_record(r,t,777,888),0)
+    press(d,t,'3')
+    assert_value("preserved kind",r[0],kind_)
+    assert_value("preserved metrics",prior == r[1],1)
+    press(d,t,'t')
+    open_sheet(d,s,t)
+    click(d,t,48,83)
+    assert_value("completed sheet click returns",d[D_PANEL],0)
+    assert_value("completed sheet click starts no test",t[4],0)
+    press(d,t,'t')
+    assert_value("completed sheet exit",click(d,t,594,337),0)
+}
+fn main(pack) {
+    s = hg_open(pack)
+    clean_controls(s)
+    bench_footer(s)
+    controls(s)
+    arrows('<',D_LEFT,422)
+    arrows('>',D_RIGHT,430)
+    put("PASS  held arrows release across panel transitions\n")
+    results(s,1)
+    results(s,2)
+    put("PASS  252 and 72 samples, warmup exclusion, median, P95, maximum, cancellation and report clicks\n")
+    return 0
+}

@@ -1,0 +1,47 @@
+# Compare a client in a QEMU P6 screendump to the output of still.txt.
+# The bottom 35 logical rows contain host timing, state, and window corners.
+# Everything above the footer, including the title and material, must match.
+# Last arguments give the panel's top left and its integer zoom, e.g. =296,232 =1.
+fn natural(s) {
+    x = number(s)
+    if x < 0 or decimal(x) != s { stop("Expected an unsigned decimal field") }
+    return x
+}
+fn compare(shot, still, start, stride_zoom) {
+    pitch = stride_zoom >> 16
+    z = stride_zoom & 65535
+    for row in 0 .. 325*z {
+        i = start + row*pitch
+        j = (row/z)*2560
+        for col in 0 .. 640*z {
+            k = j + 4*(col/z)
+            if shot[i] != still[k+2] or shot[i+1] != still[k+1] or shot[i+2] != still[k] {
+                stop("Mismatch at x=", decimal(col), " y=", decimal(row))
+            }
+            i += 3
+        }
+    }
+    return join("PASS ", decimal(208000*z*z), " RGB pixels above the footer\n")
+}
+fn main(shot, still, origin, scale) {
+    if len(still) != 921600 or len(shot) < 16 or shot[0:3] != "P6\n" {
+        stop("Expected a P6 QEMU screendump and 640 x 360 XRGB still")
+    }
+    split = find(shot,' ',3)
+    end = find(shot,10,split)
+    if end > 17 or end + 5 > len(shot) or shot[end:end+5] != "\n255\n" {
+        stop("Expected a QEMU P6 header")
+    }
+    w = natural(shot[3:split])
+    h = natural(shot[split+1:end])
+    sep = find(origin,',',0)
+    if sep == len(origin) { stop("Expected origin as X,Y") }
+    x = natural(origin[0:sep])
+    y = natural(origin[sep+1:len(origin)])
+    z = natural(scale)
+    if w < 640 or w > 16384 or h < 360 or h > 16384 or w*h*3+end+5 != len(shot) {
+        stop("Frame size mismatch")
+    }
+    if z < 1 or z > 25 or x > w-640*z or y > h-360*z { stop("Client outside display") }
+    return compare(shot, still, end+5+3*(y*w+x), 3*w << 16 | z)
+}

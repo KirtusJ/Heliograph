@@ -1,0 +1,88 @@
+accepted, for x86-64
+
+fn hg_shape(m: read u8[len], len) -> u64
+  # 110 bytes, always ends
+
+fn helio_validate(m: read u8[len], len) -> u64
+  # 235 bytes, always ends, up to 32 bytes of stack
+
+fn hg_project(c: read i32[3], p: write i32[10])
+  # 191 bytes, always ends
+
+fn hg_vertex(c: read i32[11], v: read u8[9], p: write i32[10])
+  # 321 bytes, always ends, up to 48 bytes of stack
+
+fn hg_transform(c: write i32[k], k, m: read u8[len], len) -> u64
+  # 236 bytes, always ends, up to 112 bytes of stack
+
+fn hg_target(c: read i32[11], n) -> u64
+  # 229 bytes, always ends
+
+fn hg_outside(c: read i32[7], radius: u32) -> u64
+  # 168 bytes, always ends
+
+fn hg_wide(a, b, db: i64, d, dd: i64) -> i64
+  # 217 bytes, always ends, up to 24 bytes of stack
+
+fn hg_interp(t: read i64[40], channel) -> i64
+  # 170 bytes, always ends, up to 40 bytes of stack
+
+fn hg_large(f: write u32[n], n, c: write i32[16416], t: read i64[40], p)
+  # 246 bytes, always ends, up to 88 bytes of stack
+
+fn hg_shade(f: write u32[n], n, c: write i32[16416], t: read i64[40], p)
+  # 380 bytes, always ends, up to 152 bytes of stack
+
+fn hg_extent(t: write i64[40], c: read i32[2]) -> u64
+  # 310 bytes, always ends, up to 24 bytes of stack
+
+fn hg_edges(t: write i64[40])
+  # 449 bytes, always ends, up to 40 bytes of stack
+
+fn hg_trim(range, weight: i64, step: i64) -> u64
+  # 218 bytes, always ends
+
+fn hg_interval(t: read i64[40]) -> u64
+  # 115 bytes, always ends, up to 16 bytes of stack
+
+fn hg_seed(t: read i64[40], i, advance) -> i64
+  # 113 bytes, always ends
+
+fn hg_run(f: write u32[n], n, t: read i64[40], p, num, value: i64) -> u64
+  # 209 bytes, always ends, up to 48 bytes of stack
+
+fn hg_run_exact(f: write u32[n], n, t: read i64[40], p, num, value: i64) -> u64
+  # 253 bytes, always ends, up to 48 bytes of stack
+
+fn hg_span(f: write u32[n], n, t: read i64[40], span, start, color: u32) -> u64
+  # 180 bytes, always ends, up to 96 bytes of stack
+
+fn hg_raster(f: write u32[n], n, c: write i32[16416], t: write i64[40])
+  # 869 bytes, always ends, up to 216 bytes of stack
+
+fn hg_triangle(f: write u32[n], n, c: write i32[16416], t: write i64[40])
+  # 141 bytes, always ends, up to 264 bytes of stack
+
+fn hg_intersect(t: read i64[15], p: write i32[10], i, j)
+  # 207 bytes, always ends, up to 32 bytes of stack
+
+fn hg_clip_edge(t: read i64[15], p: write i32[40], used, a, b) -> u64
+  # 259 bytes, always ends, up to 80 bytes of stack
+
+fn hg_corner(t: write i64[15], j, p: read i32[10])
+  # 60 bytes, always ends
+
+fn hg_clipped(f: write u32[n], n, c: write i32[16416], t: write i64[40])
+  # 343 bytes, always ends, up to 488 bytes of stack
+
+fn hg_face(f: write u32[n], n, c: write i32[k], k, ids) -> u64
+  # 648 bytes, always ends, up to 872 bytes of stack
+
+fn hg_faces(f: write u32[n], n, c: write i32[k], k, m: read u8[len], len) -> u64
+  # 147 bytes, always ends, up to 936 bytes of stack
+
+fn helio_draw(f: write u32[n], n, c: write i32[k], k, m: read u8[len], len) -> u64
+  # 353 bytes, always ends, up to 1000 bytes of stack
+
+fn helio_twice(dst: write u32[n], n, src: read u32[m], m, config) -> u64
+  # 312 bytes, always ends, up to 48 bytes of stack

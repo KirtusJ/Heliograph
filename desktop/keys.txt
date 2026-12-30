@@ -1,0 +1,19 @@
+# Only physical window events forwarded by a platform reach this map.
+# Windows virtual-key codes for F3, F5 and keypad digits overlap lower-case
+# ASCII. Unknown keys must never become commands by numeric coincidence.
+fn hg_vk(k) {
+    if k == 37 { return '<' }
+    if k == 39 { return '>' }
+    if k == 27 or k == 32 or k >= '1' and k <= '6' { return k }
+    if k >= 0x61 and k <= 0x66 { return '1'+k-0x61 }
+    if k == 'B' or k == 'R' or k == 'T' or k == 'M' or k == 'H' { return k+32 }
+    return 0
+}
+fn hg_sdl(k) {
+    if k == 0x40000050 { return '<' }
+    if k == 0x4000004f { return '>' }
+    if k >= 0x40000059 and k <= 0x4000005e { return '1'+k-0x40000059 }
+    if k == 27 or k == 32 or k >= '1' and k <= '6' { return k }
+    if k == 'b' or k == 'r' or k == 't' or k == 'm' or k == 'h' { return k }
+    return 0
+}

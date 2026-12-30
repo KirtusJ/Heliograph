@@ -1,0 +1,51 @@
+# Call number, buffer size, result slot, symbol, fixed arguments.
+# buf points only to the byte slice checked at this call.
+0 0 - SDL_Init 32
+1 8 window SDL_CreateWindow &title 0x2fff0000 0x2fff0000 +0 +4 0x2024
+23 16 - SDL_GetDisplayUsableBounds 0 buf
+2 0 renderer SDL_CreateRenderer *window -1 0
+3 0 - SDL_RenderSetLogicalSize *renderer 640 360
+4 0 texture SDL_CreateTexture *renderer 0x16161804 1 640 360
+5 64 - SDL_PollEvent buf
+7 0 - SDL_RenderClear *renderer
+8 0 - SDL_RenderCopy *renderer *texture 0 0
+9 0 - SDL_RenderPresent *renderer
+10 4 - SDL_Delay +0
+11 0 - SDL_DestroyTexture *texture
+12 0 - SDL_DestroyRenderer *renderer
+13 0 - SDL_DestroyWindow *window
+14 0 - SDL_Quit
+15 64 - SDL_PushEvent buf
+16 921600 - SDL_RenderReadPixels *renderer &read_rect 0x16161804 buf 2560
+17 0 window SDL_CreateWindow &title 0x2fff0000 0x2fff0000 640 360 8
+18 0 - SDL_GetPerformanceFrequency
+19 0 - SDL_GetPerformanceCounter
+20 16384 icon SDL_CreateRGBSurfaceWithFormatFrom buf 64 64 32 256 0x16362004
+21 0 - SDL_SetWindowIcon *window *icon
+22 0 - SDL_FreeSurface *icon
+# Full-size presentation. Checked pitches, extents, and labels per resolution.
+40 0 texture SDL_CreateTexture *renderer 0x16161804 1 640 360
+50 921600 - SDL_UpdateTexture *texture 0 buf 2560
+60 0 - SDL_RenderSetLogicalSize *renderer 640 360
+41 0 texture SDL_CreateTexture *renderer 0x16161804 1 1280 720
+51 3686400 - SDL_UpdateTexture *texture 0 buf 5120
+61 0 - SDL_RenderSetLogicalSize *renderer 1280 720
+42 0 texture SDL_CreateTexture *renderer 0x16161804 1 1920 1080
+52 8294400 - SDL_UpdateTexture *texture 0 buf 7680
+62 0 - SDL_RenderSetLogicalSize *renderer 1920 1080
+43 0 texture SDL_CreateTexture *renderer 0x16161804 1 2560 1440
+53 14745600 - SDL_UpdateTexture *texture 0 buf 10240
+63 0 - SDL_RenderSetLogicalSize *renderer 2560 1440
+44 0 texture SDL_CreateTexture *renderer 0x16161804 1 2560 1600
+54 16384000 - SDL_UpdateTexture *texture 0 buf 10240
+64 0 - SDL_RenderSetLogicalSize *renderer 2560 1600
+45 0 texture SDL_CreateTexture *renderer 0x16161804 1 3840 2160
+55 33177600 - SDL_UpdateTexture *texture 0 buf 15360
+65 0 - SDL_RenderSetLogicalSize *renderer 3840 2160
+70 0 - SDL_SetWindowTitle *window &title
+71 0 - SDL_SetWindowTitle *window &title0
+72 0 - SDL_SetWindowTitle *window &title1
+73 0 - SDL_SetWindowTitle *window &title2
+74 0 - SDL_SetWindowTitle *window &title3
+75 0 - SDL_SetWindowTitle *window &title4
+76 0 - SDL_SetWindowTitle *window &title5

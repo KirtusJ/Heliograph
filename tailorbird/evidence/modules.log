@@ -1,0 +1,8 @@
+Canary sha256 e17b0c4ff6a5b971bcb6527298547eee995d4ca7c78deb8ebd1ea93a69c5a0de
+Humboldt sha256 c78645390d945f449e1641b918d857e2d8fd304234eccc57c333fe3386611294
+link ELF sha256 c78645390d945f449e1641b918d857e2d8fd304234eccc57c333fe3386611294
+kernel.canary: 209 functions always end, sha256 cbe3317f1a165371f5e2e5a55aed8edb7abad4cf4de0f256d80690a2eaf6f2dd
+kernel: 44970 code bytes, 13034 decoded scalar instructions including padding
+hall.humboldt.canary: 294 functions always end, sha256 f09934bdaf9a84f9b865a02a9eb73315fc2802a65ab6bd45c696f96e08935bb9
+linked hall command sha256 911f12ee8ee0544462287a80b387b2bb1bfedefe004b7594da9ae64e5c3f5fab
+Both reviewed pins match.

@@ -1,0 +1,30 @@
+/tmp/tmp.ZbaQN44pND/compare.hb: 6221 bytes
+/tmp/tmp.ZbaQN44pND/sweep.hb: 3906 bytes
+PASS  both fixture readers rebuilt from source
+PASS  mesh size, index and radius checks
+PASS  invalid target and transform inputs
+PASS  both shared diagonals, 1,024 pixels each, no gaps or overlaps
+PASS  two depth orders and equal-depth tie
+PASS  three offscreen instances, back face and degenerate triangle
+PASS  nine near-plane and depth interpolation fixtures
+PASS  wide interpolation at focal 4096 and area 68186900791296
+PASS  4096 projections against direct integer division
+PASS  both clipped diagonals match the exact 1138-pixel trapezoid
+PASS  4096-pixel extents on each axis with adjacent sentinel words
+PASS  largest u16 index and 65536 transformed vertices
+PASS  warm-ups, medians, nearest-rank p95, maxima, cancellation, incomplete runs and footer limits
+PASS  both key maps including keypad scenes, arrows, F3/F5 and non-commands
+PASS  H / Space / M and a visible timing sheet after H then T
+PASS  click SCENES during a geometry run started from clean view
+PASS  three swatches, timing link, empty-sheet B, R and Exit
+PASS  held arrows release across panel transitions
+PASS  252 and 72 samples, warmup exclusion, median, P95, maximum, cancellation and report clicks
+PASS  controls, two level-of-detail thresholds, 252 geometry and 72 resolution steps
+PASS  306 poses, nine counters and both SHA-256 plane digests per pose
+PASS  six adaptive comparisons. Union 553946, outline 9129, absolute RGB sum 13326415
+PASS  60 original and 12 4K extension frames, nine counters and both plane digests each
+PASS Heliograph event, timing panel, six views and display readback
+PASS 252 HFRAME and 72 HRES rows, nine counters per frame, ordered completion
+PASS  rejected a changed triangle count
+PASS  failed display initialization returned 10
+PASS  all

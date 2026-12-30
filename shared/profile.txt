@@ -1,0 +1,97 @@
+# Convert complete, uninterrupted Heliograph runs to CSV, in microseconds.
+# Uses the same statistic functions as the T panel. For counter verification
+# against the PCP-OS references, use tailorbird/check-log.txt independently.
+use results
+fn starts(b,s) { return len(b) >= len(s) and b[0:len(s)] == s }
+fn token(source) {
+    s = source[0]
+    i = source[1]
+    if i >= len(s) { stop("Missing telemetry field") }
+    j = find(s,32,i)
+    source[1] = j+1
+    return s[i:j]
+}
+fn read_field(source,k) {
+    part = token(source)
+    n = len(k)
+    if not starts(part,k) or len(part) <= n or len(part)-n > 12 { stop("Expected field ",k) }
+    s = part[n:len(part)]
+    v = number(s)
+    if v < 0 or decimal(v) != s { stop("Invalid value for ",k) }
+    return v
+}
+fn exact(source,k,v) {
+    if read_field(source,k) != v { stop("Unexpected ",k," expected ",decimal(v)) }
+}
+fn measure(line,t,r,style) {
+    fields = list(2) fields[0] = line fields[1] = 0
+    tag = token(fields)
+    i = t[5]
+    pass = 1
+    if tag == "HRES" { pass = 2 }
+    else if tag != "HFRAME" { stop("Malformed frame tag") }
+    if i == 0 { t[4] = pass }
+    if pass != t[4] { stop("Interrupted test") }
+    if pass == 1 {
+        if i >= 252 { stop("Missing geometry end marker") }
+        exact(fields,"tier=",HG_ORDER[i/42]-'1')
+        exact(fields,"frame=",i%42)
+    } else {
+        if i >= 72 { stop("Missing resolution end marker") }
+        d = hg_dimensions(i/12)
+        exact(fields,"width=",d & 65535)
+        exact(fields,"height=",d >> 16)
+        exact(fields,"frame=",i%12)
+    }
+    read_field(fields,"source=") read_field(fields,"tris=")
+    read_field(fields,"culled=") read_field(fields,"transformed=")
+    read_field(fields,"raster=") read_field(fields,"sampled=")
+    read_field(fields,"zpass_tris=") read_field(fields,"covered=")
+    read_field(fields,"zpass_px=")
+    render = read_field(fields,"render_us=")
+    show = read_field(fields,"present_us=")
+    exact(fields,"total_us=",render+show)
+    if style == "tailorbird" { read_field(fields,"free_pages=") }
+    if fields[1] != len(line)+1 { stop("Extra telemetry field") }
+    hg_record(r,t,render,show)
+    t[5] += 1
+}
+fn rows(output,r,run) {
+    n = 40
+    tag = "geometry"
+    if r[0] == 2 { n = 10 tag = "resolution" }
+    for i in 0 .. 6 {
+        title = hg_report_label(i,r[0])
+        output = join(output,decimal(run),",",tag,",",title,",",decimal(n))
+        for k in 0 .. 5 { output = join(output,",",decimal(get8(r[1],40*i+8*k))) }
+        output = join(output,"\n")
+    }
+    return output
+}
+fn main(raw,style) {
+    if style != "desktop" and style != "tailorbird" { stop("Specify LOG =desktop or LOG =tailorbird") }
+    t = hg_state()
+    r = hg_stats()
+    i = 0 run = 0
+    out = "run,test,group,frames,draw_p50_us,show_p50_us,total_p50_us,total_p95_us,total_max_us\n"
+    while i < len(raw) {
+        e = find(raw,10,i)
+        line = raw[i:e]
+        i = e+1
+        if len(line) > 0 and line[len(line)-1] == 13 { line = line[0:len(line)-1] }
+        if starts(line,"HFRAME") or starts(line,"HRES") {
+            measure(line,t,r,style)
+        } else if starts(line,"HELIOGRAPH finished") or starts(line,"Heliograph: test complete") {
+            endline = "Heliograph: test complete"
+            if style == "tailorbird" { endline = join("HELIOGRAPH finished test=",decimal(t[4])) }
+            if line != endline or t[5] == 0 or r[2] != 0 or r[0] != t[4] { stop("Incomplete run or unexpected completion") }
+            run += 1
+            if run > 128 { stop("Split logs longer than 128 runs") }
+            out = rows(out,r,run)
+            t[5] = 0
+            r = hg_stats()
+        }
+    }
+    if run == 0 or t[5] != 0 { stop("Need a log of complete tests without cancellations") }
+    return out
+}

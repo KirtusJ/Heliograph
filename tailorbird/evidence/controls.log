@@ -1,0 +1,15 @@
+image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+PASS Heliograph in boot image, 13069 HB03 bytes, 133813 EH02 bytes, nine inputs and two manifest additions
+PASS 252 HFRAME and 72 HRES rows, nine counters per frame, ordered completion
+PASS refused changed Humboldt bytecode
+PASS refused changed Emperor machine code
+PASS refused stock Tailorbird ISO
+PASS refused one changed asset byte in the ISO
+PASS refused missing geometry sample
+PASS refused missing resolution sample
+PASS refused wrong covered count
+PASS refused wrong time sum
+PASS refused non-numeric free pages
+PASS refused missing completion
+PASS refused desktop marker in guest log
+PASS refused unrecognized log contract

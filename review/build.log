@@ -1,0 +1,47 @@
+command: 15542 bytes, 98223 of machine code
+rows: 32150 bytes, 295300 of machine code
+scout: 59197 bytes, 520234 of machine code
+check: 37983 bytes, 332174 of machine code
+show: 3388 bytes, 27935 of machine code
+object: 1307 bytes, 14263 of machine code
+call: 6704 bytes, 65520 of machine code
+humboldt: 2394 bytes, 20755 of machine code
+accepted
+hg_wide is left out: it takes more than 3 values
+hg_large is left out: it takes more than 3 values
+hg_shade is left out: it takes more than 3 values
+hg_intersect is left out: it takes more than 3 values
+hg_clip_edge is left out: it takes more than 3 values
+hg_wide is left out: it takes more than 3 values
+hg_large is left out: it takes more than 3 values
+hg_shade is left out: it takes more than 3 values
+hg_intersect is left out: it takes more than 3 values
+hg_clip_edge is left out: it takes more than 3 values
+helio_validate(bytes) -> u64
+helio_draw(bytes in 4s, changed, bytes in 4s, changed, bytes) -> u64
+app.hb: 9912 bytes
+app.hb: 10729 bytes
+PASS  mesh size, index and radius checks
+PASS  invalid target and transform inputs
+PASS  both shared diagonals, 1,024 pixels each, no gaps or overlaps
+PASS  two depth orders and equal-depth tie
+PASS  three offscreen instances, back face and degenerate triangle
+PASS  nine near-plane and depth interpolation fixtures
+PASS  wide interpolation at focal 4096 and area 68186900791296
+PASS  4096 projections against direct integer division
+PASS  both clipped diagonals match the exact 1138-pixel trapezoid
+PASS  4096-pixel extents on each axis with adjacent sentinel words
+PASS  largest u16 index and 65536 transformed vertices
+PASS  warm-ups, medians, nearest-rank p95, maxima, cancellation, incomplete runs and footer limits
+PASS  both key maps including keypad scenes, arrows, F3/F5 and non-commands
+PASS  H / Space / M and a visible timing sheet after H then T
+PASS  click SCENES during a geometry run started from clean view
+PASS  three swatches, timing link, empty-sheet B, R and Exit
+PASS  held arrows release across panel transitions
+PASS  252 and 72 samples, warmup exclusion, median, P95, maximum, cancellation and report clicks
+PASS Heliograph event, timing panel, six views and display readback
+587d8c38f57c23301c385a43740963080ab9e5740de2a9bd4cfa08a19f2083bf  Heliograph
+03977528c9d772266cb940e8c6e53f6ed872597643f2eb471a8c7da908331c25  Heliograph.exe
+b908ac201eeb224a16818667d2aa3974e78dcf235c8df0fcd9a3de11c3779462  bin/helio
+e74a3b8f921d1eab4fd3a06fa689b3c3d8d992d0b99fd6260c73e36c7c92fa30  bin/helio.exe
+aeb6ccc973f20786e2f2eb9e02af8b691a365695b35a2678c09a9d07e298376a  bin/render.canary

@@ -1,0 +1,57 @@
+# Full vs adaptive. At shared pixels map the largest absolute channel
+# difference to a teal scale. Amber marks a change in the depth mask.
+use scene
+fn ink(p,q,k) {
+    diff = 0
+    for j in k .. k+3 {
+        x = p[j]-q[j]
+        if x < 0 { x = -x }
+        if x > diff { diff = x }
+    }
+    z = diff*4
+    if z > 255 { z = 255 }
+    return 0x0c1217 + ((92*z/255) << 16) + ((210*z/255) << 8) + (183*z/255)
+}
+fn main(pack,yaw,kind_) {
+    if kind(yaw) != 2 or len(yaw) > 4 { stop("Expected a yaw from 0 to 1023") }
+    a = number(yaw)
+    if decimal(a) != yaw or a < 0 or a >= 1024 { stop("Expected a yaw from 0 to 1023") }
+    if kind_ != "stats" and kind_ != "map" { stop("Choose =stats or =map") }
+    s = hg_open(pack) t = hg_state()
+    t[1] = a
+    t[0] = 4
+    p = join(hg_render(s,t))
+    full = get4(hg_counts(s),4)
+    t[0] = 6
+    q = hg_render(s,t)
+    auto = get4(hg_counts(s),4)
+    label = join(decimal(a),",",decimal(full),",",decimal(auto),",")
+    return compare(p,q,label,kind_)
+}
+fn compare(p,q,label,kind_) {
+    delta = bytes(HG_PIXELS)
+    overlap = 0
+    mask = 0
+    exact = 0
+    for i in 0 .. 640*360 {
+        k = i*4
+        u = get4(p,HG_PIXELS+k) != 0
+        v = get4(q,HG_PIXELS+k) != 0
+        rgb = 0x0c1217
+        if u != v {
+            mask += 1
+            rgb = 0xffbd56
+        } else if u {
+            overlap += 1
+            rgb = ink(p,q,k)
+            if rgb == 0x0c1217 { exact += 1 }
+        }
+        set4(delta,k,rgb)
+    }
+    if kind_ == "stats" {
+        return join("yaw,full_triangles,adaptive_triangles,union,mask_change,both,exact_rgb_in_both\n",
+            label,decimal(overlap+mask),",",
+            decimal(mask),",",decimal(overlap),",",decimal(exact),"\n")
+    }
+    return delta
+}

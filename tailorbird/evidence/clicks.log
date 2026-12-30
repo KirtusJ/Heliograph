@@ -1,0 +1,24 @@
+0.01 image sha256 faa12856ab15038a34e2ef671f26ec9679a78b9a2915a745d3ebdfabcf613c45
+9.48 desktop
+12.24 ready 203407
+12.30 spc HELIOGRAPH scene=1 angle=524 material=0 paused=1 test=0
+12.64 mouse 48 125 HELIOGRAPH scene=1 angle=524 material=1 paused=1 test=0
+13.07 mouse 68 125 HELIOGRAPH scene=1 angle=524 material=2 paused=1 test=0
+13.66 mouse 49 352 HELIOGRAPH scene=2 angle=524 material=2 paused=1 test=0
+14.18 mouse 125 352 HELIOGRAPH scene=2 angle=524 material=0 paused=1 test=0
+14.70 mouse 291 352 HELIOGRAPH scene=2 angle=520 material=0 paused=1 test=0
+15.23 mouse 339 352 HELIOGRAPH scene=2 angle=524 material=0 paused=1 test=0
+15.86 mouse 528 336 HELIOGRAPH panel open
+17.11 screendump help 1280 800
+17.46 mouse 105 88 HELIOGRAPH scene=1 angle=426 material=0 paused=1 test=1
+17.59 2 HELIOGRAPH scene=2 angle=468 material=0 paused=1 test=0
+18.05 mouse 528 336 HELIOGRAPH panel open
+19.30 screendump cancelB 1280 800
+19.34 identical 230400 pixels help cancelB
+19.68 mouse 105 155 HELIOGRAPH scene=2 angle=468 material=0 paused=1 test=2
+19.82 1 HELIOGRAPH scene=1 angle=468 material=0 paused=1 test=0
+20.31 mouse 528 336 HELIOGRAPH panel open
+21.65 screendump cancelR 1280 800
+21.70 identical 230400 pixels help cancelR
+22.15 mouse 590 337 HELIOGRAPH exit
+22.94 PASS clicks

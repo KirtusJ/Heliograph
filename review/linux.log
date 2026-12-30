@@ -1,0 +1,328 @@
+Heliograph ready
+HFRAME tier=0 frame=0 source=6144 tris=6144 culled=0 transformed=3072 raster=2918 sampled=2866 zpass_tris=2518 covered=66845 zpass_px=59420 render_us=6570 present_us=35125 total_us=41695
+HFRAME tier=0 frame=1 source=6144 tris=6144 culled=0 transformed=3072 raster=2925 sampled=2868 zpass_tris=2528 covered=66971 zpass_px=59732 render_us=1452 present_us=8320 total_us=9772
+HFRAME tier=0 frame=2 source=6144 tris=6144 culled=0 transformed=3072 raster=2902 sampled=2851 zpass_tris=2526 covered=67080 zpass_px=60066 render_us=3116 present_us=2092 total_us=5208
+HFRAME tier=0 frame=3 source=6144 tris=6144 culled=0 transformed=3072 raster=2910 sampled=2846 zpass_tris=2535 covered=67125 zpass_px=60335 render_us=2102 present_us=2078 total_us=4180
+HFRAME tier=0 frame=4 source=6144 tris=6144 culled=0 transformed=3072 raster=2907 sampled=2851 zpass_tris=2559 covered=67234 zpass_px=60596 render_us=2115 present_us=2075 total_us=4190
+HFRAME tier=0 frame=5 source=6144 tris=6144 culled=0 transformed=3072 raster=2902 sampled=2859 zpass_tris=2562 covered=67339 zpass_px=60746 render_us=2074 present_us=2645 total_us=4719
+HFRAME tier=0 frame=6 source=6144 tris=6144 culled=0 transformed=3072 raster=2886 sampled=2837 zpass_tris=2538 covered=67435 zpass_px=60845 render_us=1834 present_us=2508 total_us=4342
+HFRAME tier=0 frame=7 source=6144 tris=6144 culled=0 transformed=3072 raster=2865 sampled=2820 zpass_tris=2529 covered=67545 zpass_px=60946 render_us=2071 present_us=1950 total_us=4021
+HFRAME tier=0 frame=8 source=6144 tris=6144 culled=0 transformed=3072 raster=2875 sampled=2826 zpass_tris=2526 covered=67637 zpass_px=60996 render_us=2083 present_us=1816 total_us=3899
+HFRAME tier=0 frame=9 source=6144 tris=6144 culled=0 transformed=3072 raster=2904 sampled=2844 zpass_tris=2518 covered=67742 zpass_px=61044 render_us=2069 present_us=2270 total_us=4339
+HFRAME tier=0 frame=10 source=6144 tris=6144 culled=0 transformed=3072 raster=2924 sampled=2860 zpass_tris=2531 covered=67862 zpass_px=61074 render_us=1879 present_us=1824 total_us=3703
+HFRAME tier=0 frame=11 source=6144 tris=6144 culled=0 transformed=3072 raster=2917 sampled=2866 zpass_tris=2526 covered=67984 zpass_px=61092 render_us=1520 present_us=1616 total_us=3136
+HFRAME tier=0 frame=12 source=6144 tris=6144 culled=0 transformed=3072 raster=2905 sampled=2843 zpass_tris=2492 covered=68092 zpass_px=61043 render_us=1611 present_us=1718 total_us=3329
+HFRAME tier=0 frame=13 source=6144 tris=6144 culled=0 transformed=3072 raster=2898 sampled=2846 zpass_tris=2494 covered=68273 zpass_px=60999 render_us=2865 present_us=2351 total_us=5216
+HFRAME tier=0 frame=14 source=6144 tris=6144 culled=0 transformed=3072 raster=2887 sampled=2837 zpass_tris=2477 covered=68377 zpass_px=60845 render_us=1652 present_us=2194 total_us=3846
+HFRAME tier=0 frame=15 source=6144 tris=6144 culled=0 transformed=3072 raster=2900 sampled=2844 zpass_tris=2479 covered=68570 zpass_px=60740 render_us=1430 present_us=1993 total_us=3423
+HFRAME tier=0 frame=16 source=6144 tris=6144 culled=0 transformed=3072 raster=2901 sampled=2848 zpass_tris=2463 covered=68672 zpass_px=60548 render_us=2840 present_us=2115 total_us=4955
+HFRAME tier=0 frame=17 source=6144 tris=6144 culled=0 transformed=3072 raster=2927 sampled=2866 zpass_tris=2473 covered=68759 zpass_px=60333 render_us=2317 present_us=2266 total_us=4583
+HFRAME tier=0 frame=18 source=6144 tris=6144 culled=0 transformed=3072 raster=2927 sampled=2876 zpass_tris=2469 covered=68861 zpass_px=60126 render_us=2157 present_us=1548 total_us=3705
+HFRAME tier=0 frame=19 source=6144 tris=6144 culled=0 transformed=3072 raster=2948 sampled=2883 zpass_tris=2468 covered=68889 zpass_px=59892 render_us=1686 present_us=1649 total_us=3335
+HFRAME tier=0 frame=20 source=6144 tris=6144 culled=0 transformed=3072 raster=2935 sampled=2876 zpass_tris=2445 covered=68948 zpass_px=59677 render_us=1448 present_us=1586 total_us=3034
+HFRAME tier=0 frame=21 source=6144 tris=6144 culled=0 transformed=3072 raster=2922 sampled=2858 zpass_tris=2412 covered=68974 zpass_px=59427 render_us=1870 present_us=1754 total_us=3624
+HFRAME tier=0 frame=22 source=6144 tris=6144 culled=0 transformed=3072 raster=2899 sampled=2857 zpass_tris=2399 covered=68949 zpass_px=59174 render_us=1802 present_us=2183 total_us=3985
+HFRAME tier=0 frame=23 source=6144 tris=6144 culled=0 transformed=3072 raster=2893 sampled=2858 zpass_tris=2387 covered=68925 zpass_px=58969 render_us=1836 present_us=2088 total_us=3924
+HFRAME tier=0 frame=24 source=6144 tris=6144 culled=0 transformed=3072 raster=2914 sampled=2859 zpass_tris=2379 covered=68864 zpass_px=58797 render_us=1854 present_us=1690 total_us=3544
+HFRAME tier=0 frame=25 source=6144 tris=6144 culled=0 transformed=3072 raster=2904 sampled=2860 zpass_tris=2358 covered=68809 zpass_px=58666 render_us=2062 present_us=1755 total_us=3817
+HFRAME tier=0 frame=26 source=6144 tris=6144 culled=0 transformed=3072 raster=2909 sampled=2864 zpass_tris=2351 covered=68716 zpass_px=58570 render_us=1544 present_us=1781 total_us=3325
+HFRAME tier=0 frame=27 source=6144 tris=6144 culled=0 transformed=3072 raster=2909 sampled=2843 zpass_tris=2334 covered=68557 zpass_px=58452 render_us=2455 present_us=2325 total_us=4780
+HFRAME tier=0 frame=28 source=6144 tris=6144 culled=0 transformed=3072 raster=2922 sampled=2861 zpass_tris=2355 covered=68455 zpass_px=58433 render_us=1860 present_us=1819 total_us=3679
+HFRAME tier=0 frame=29 source=6144 tris=6144 culled=0 transformed=3072 raster=2922 sampled=2873 zpass_tris=2386 covered=68315 zpass_px=58475 render_us=1772 present_us=1729 total_us=3501
+HFRAME tier=0 frame=30 source=6144 tris=6144 culled=0 transformed=3072 raster=2924 sampled=2868 zpass_tris=2375 covered=68139 zpass_px=58479 render_us=1627 present_us=1424 total_us=3051
+HFRAME tier=0 frame=31 source=6144 tris=6144 culled=0 transformed=3072 raster=2909 sampled=2866 zpass_tris=2378 covered=67952 zpass_px=58462 render_us=1546 present_us=1837 total_us=3383
+HFRAME tier=0 frame=32 source=6144 tris=6144 culled=0 transformed=3072 raster=2898 sampled=2862 zpass_tris=2361 covered=67824 zpass_px=58490 render_us=1602 present_us=2007 total_us=3609
+HFRAME tier=0 frame=33 source=6144 tris=6144 culled=0 transformed=3072 raster=2896 sampled=2843 zpass_tris=2341 covered=67682 zpass_px=58475 render_us=1376 present_us=1663 total_us=3039
+HFRAME tier=0 frame=34 source=6144 tris=6144 culled=0 transformed=3072 raster=2899 sampled=2835 zpass_tris=2341 covered=67516 zpass_px=58438 render_us=1503 present_us=1551 total_us=3054
+HFRAME tier=0 frame=35 source=6144 tris=6144 culled=0 transformed=3072 raster=2897 sampled=2836 zpass_tris=2330 covered=67384 zpass_px=58406 render_us=1552 present_us=1917 total_us=3469
+HFRAME tier=0 frame=36 source=6144 tris=6144 culled=0 transformed=3072 raster=2886 sampled=2835 zpass_tris=2326 covered=67254 zpass_px=58365 render_us=1911 present_us=2919 total_us=4830
+HFRAME tier=0 frame=37 source=6144 tris=6144 culled=0 transformed=3072 raster=2886 sampled=2840 zpass_tris=2331 covered=67178 zpass_px=58337 render_us=1523 present_us=1655 total_us=3178
+HFRAME tier=0 frame=38 source=6144 tris=6144 culled=0 transformed=3072 raster=2882 sampled=2828 zpass_tris=2315 covered=67142 zpass_px=58329 render_us=1708 present_us=1938 total_us=3646
+HFRAME tier=0 frame=39 source=6144 tris=6144 culled=0 transformed=3072 raster=2881 sampled=2825 zpass_tris=2301 covered=67072 zpass_px=58241 render_us=1398 present_us=1528 total_us=2926
+HFRAME tier=0 frame=40 source=6144 tris=6144 culled=0 transformed=3072 raster=2885 sampled=2831 zpass_tris=2306 covered=67080 zpass_px=58188 render_us=1610 present_us=1888 total_us=3498
+HFRAME tier=0 frame=41 source=6144 tris=6144 culled=0 transformed=3072 raster=2886 sampled=2837 zpass_tris=2296 covered=66996 zpass_px=58042 render_us=1355 present_us=2090 total_us=3445
+HFRAME tier=4 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=22693 sampled=20067 zpass_tris=17400 covered=67129 zpass_px=59664 render_us=6353 present_us=1952 total_us=8305
+HFRAME tier=4 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=22725 sampled=20110 zpass_tris=17475 covered=67265 zpass_px=59981 render_us=3077 present_us=12228 total_us=15305
+HFRAME tier=4 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=22730 sampled=20090 zpass_tris=17544 covered=67355 zpass_px=60302 render_us=3151 present_us=9788 total_us=12939
+HFRAME tier=4 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=22732 sampled=20075 zpass_tris=17636 covered=67464 zpass_px=60619 render_us=8827 present_us=2094 total_us=10921
+HFRAME tier=4 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=22677 sampled=20045 zpass_tris=17683 covered=67557 zpass_px=60876 render_us=3032 present_us=3815 total_us=6847
+HFRAME tier=4 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=22681 sampled=20009 zpass_tris=17664 covered=67659 zpass_px=61026 render_us=2795 present_us=1725 total_us=4520
+HFRAME tier=4 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=22667 sampled=19889 zpass_tris=17497 covered=67754 zpass_px=61118 render_us=3031 present_us=1551 total_us=4582
+HFRAME tier=4 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=22631 sampled=19897 zpass_tris=17495 covered=67838 zpass_px=61201 render_us=3471 present_us=1730 total_us=5201
+HFRAME tier=4 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=22590 sampled=19761 zpass_tris=17317 covered=67935 zpass_px=61259 render_us=2887 present_us=4221 total_us=7108
+HFRAME tier=4 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=22662 sampled=19740 zpass_tris=17231 covered=68015 zpass_px=61281 render_us=2704 present_us=1979 total_us=4683
+HFRAME tier=4 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=22687 sampled=19781 zpass_tris=17221 covered=68169 zpass_px=61350 render_us=3621 present_us=4609 total_us=8230
+HFRAME tier=4 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=22705 sampled=19706 zpass_tris=17125 covered=68300 zpass_px=61365 render_us=6629 present_us=3977 total_us=10606
+HFRAME tier=4 frame=12 source=49152 tris=49152 culled=0 transformed=24576 raster=22706 sampled=19781 zpass_tris=17107 covered=68445 zpass_px=61333 render_us=3031 present_us=3977 total_us=7008
+HFRAME tier=4 frame=13 source=49152 tris=49152 culled=0 transformed=24576 raster=22676 sampled=19810 zpass_tris=17050 covered=68595 zpass_px=61264 render_us=2600 present_us=2123 total_us=4723
+HFRAME tier=4 frame=14 source=49152 tris=49152 culled=0 transformed=24576 raster=22646 sampled=19879 zpass_tris=17052 covered=68714 zpass_px=61134 render_us=4081 present_us=2803 total_us=6884
+HFRAME tier=4 frame=15 source=49152 tris=49152 culled=0 transformed=24576 raster=22707 sampled=19958 zpass_tris=17012 covered=68869 zpass_px=61001 render_us=3636 present_us=18675 total_us=22311
+HFRAME tier=4 frame=16 source=49152 tris=49152 culled=0 transformed=24576 raster=22753 sampled=20015 zpass_tris=16989 covered=69011 zpass_px=60845 render_us=3350 present_us=2053 total_us=5403
+HFRAME tier=4 frame=17 source=49152 tris=49152 culled=0 transformed=24576 raster=22792 sampled=20102 zpass_tris=16978 covered=69094 zpass_px=60618 render_us=4983 present_us=3167 total_us=8150
+HFRAME tier=4 frame=18 source=49152 tris=49152 culled=0 transformed=24576 raster=22842 sampled=20139 zpass_tris=16953 covered=69187 zpass_px=60423 render_us=3208 present_us=2717 total_us=5925
+HFRAME tier=4 frame=19 source=49152 tris=49152 culled=0 transformed=24576 raster=22836 sampled=20236 zpass_tris=16934 covered=69213 zpass_px=60158 render_us=3387 present_us=2793 total_us=6180
+HFRAME tier=4 frame=20 source=49152 tris=49152 culled=0 transformed=24576 raster=22909 sampled=20286 zpass_tris=16899 covered=69272 zpass_px=59935 render_us=3524 present_us=2657 total_us=6181
+HFRAME tier=4 frame=21 source=49152 tris=49152 culled=0 transformed=24576 raster=22944 sampled=20307 zpass_tris=16821 covered=69302 zpass_px=59701 render_us=2887 present_us=2714 total_us=5601
+HFRAME tier=4 frame=22 source=49152 tris=49152 culled=0 transformed=24576 raster=22990 sampled=20315 zpass_tris=16733 covered=69290 zpass_px=59466 render_us=3271 present_us=6416 total_us=9687
+HFRAME tier=4 frame=23 source=49152 tris=49152 culled=0 transformed=24576 raster=22904 sampled=20341 zpass_tris=16641 covered=69223 zpass_px=59214 render_us=3262 present_us=2109 total_us=5371
+HFRAME tier=4 frame=24 source=49152 tris=49152 culled=0 transformed=24576 raster=22967 sampled=20326 zpass_tris=16551 covered=69207 zpass_px=59084 render_us=3650 present_us=4484 total_us=8134
+HFRAME tier=4 frame=25 source=49152 tris=49152 culled=0 transformed=24576 raster=22895 sampled=20389 zpass_tris=16538 covered=69113 zpass_px=58932 render_us=4965 present_us=5325 total_us=10290
+HFRAME tier=4 frame=26 source=49152 tris=49152 culled=0 transformed=24576 raster=22900 sampled=20345 zpass_tris=16439 covered=69025 zpass_px=58845 render_us=2925 present_us=4542 total_us=7467
+HFRAME tier=4 frame=27 source=49152 tris=49152 culled=0 transformed=24576 raster=22882 sampled=20381 zpass_tris=16422 covered=68910 zpass_px=58752 render_us=2906 present_us=3604 total_us=6510
+HFRAME tier=4 frame=28 source=49152 tris=49152 culled=0 transformed=24576 raster=22888 sampled=20321 zpass_tris=16364 covered=68762 zpass_px=58692 render_us=3838 present_us=3468 total_us=7306
+HFRAME tier=4 frame=29 source=49152 tris=49152 culled=0 transformed=24576 raster=22808 sampled=20258 zpass_tris=16337 covered=68619 zpass_px=58725 render_us=3973 present_us=2647 total_us=6620
+HFRAME tier=4 frame=30 source=49152 tris=49152 culled=0 transformed=24576 raster=22813 sampled=20197 zpass_tris=16297 covered=68488 zpass_px=58771 render_us=3339 present_us=1825 total_us=5164
+HFRAME tier=4 frame=31 source=49152 tris=49152 culled=0 transformed=24576 raster=22758 sampled=20145 zpass_tris=16290 covered=68272 zpass_px=58748 render_us=3334 present_us=5030 total_us=8364
+HFRAME tier=4 frame=32 source=49152 tris=49152 culled=0 transformed=24576 raster=22716 sampled=20031 zpass_tris=16180 covered=68158 zpass_px=58765 render_us=2892 present_us=2810 total_us=5702
+HFRAME tier=4 frame=33 source=49152 tris=49152 culled=0 transformed=24576 raster=22624 sampled=19939 zpass_tris=16131 covered=67960 zpass_px=58732 render_us=3537 present_us=5334 total_us=8871
+HFRAME tier=4 frame=34 source=49152 tris=49152 culled=0 transformed=24576 raster=22553 sampled=19840 zpass_tris=16043 covered=67793 zpass_px=58676 render_us=3641 present_us=3553 total_us=7194
+HFRAME tier=4 frame=35 source=49152 tris=49152 culled=0 transformed=24576 raster=22360 sampled=19776 zpass_tris=15969 covered=67697 zpass_px=58671 render_us=3363 present_us=5059 total_us=8422
+HFRAME tier=4 frame=36 source=49152 tris=49152 culled=0 transformed=24576 raster=22418 sampled=19740 zpass_tris=15907 covered=67568 zpass_px=58628 render_us=4392 present_us=2734 total_us=7126
+HFRAME tier=4 frame=37 source=49152 tris=49152 culled=0 transformed=24576 raster=22394 sampled=19766 zpass_tris=15953 covered=67508 zpass_px=58618 render_us=3623 present_us=2164 total_us=5787
+HFRAME tier=4 frame=38 source=49152 tris=49152 culled=0 transformed=24576 raster=22497 sampled=19795 zpass_tris=15958 covered=67482 zpass_px=58605 render_us=3216 present_us=7208 total_us=10424
+HFRAME tier=4 frame=39 source=49152 tris=49152 culled=0 transformed=24576 raster=22468 sampled=19861 zpass_tris=16021 covered=67388 zpass_px=58518 render_us=3501 present_us=1964 total_us=5465
+HFRAME tier=4 frame=40 source=49152 tris=49152 culled=0 transformed=24576 raster=22485 sampled=19983 zpass_tris=16086 covered=67398 zpass_px=58459 render_us=3211 present_us=2047 total_us=5258
+HFRAME tier=4 frame=41 source=49152 tris=49152 culled=0 transformed=24576 raster=22453 sampled=19990 zpass_tris=16065 covered=67344 zpass_px=58342 render_us=3214 present_us=2120 total_us=5334
+HFRAME tier=1 frame=0 source=1179648 tris=27648 culled=0 transformed=13824 raster=13437 sampled=12851 zpass_tris=11031 covered=125392 zpass_px=104746 render_us=4302 present_us=2056 total_us=6358
+HFRAME tier=1 frame=1 source=1179648 tris=27648 culled=0 transformed=13824 raster=13445 sampled=12856 zpass_tris=10998 covered=125420 zpass_px=104542 render_us=4355 present_us=5913 total_us=10268
+HFRAME tier=1 frame=2 source=1179648 tris=27648 culled=0 transformed=13824 raster=13498 sampled=12876 zpass_tris=10994 covered=125418 zpass_px=104423 render_us=3709 present_us=2687 total_us=6396
+HFRAME tier=1 frame=3 source=1179648 tris=27648 culled=0 transformed=13824 raster=13508 sampled=12885 zpass_tris=10993 covered=125488 zpass_px=104247 render_us=5375 present_us=3943 total_us=9318
+HFRAME tier=1 frame=4 source=1179648 tris=27648 culled=0 transformed=13824 raster=13517 sampled=12898 zpass_tris=11009 covered=125430 zpass_px=104132 render_us=5955 present_us=2659 total_us=8614
+HFRAME tier=1 frame=5 source=1179648 tris=27648 culled=0 transformed=13824 raster=13522 sampled=12890 zpass_tris=10943 covered=125430 zpass_px=103946 render_us=4256 present_us=3122 total_us=7378
+HFRAME tier=1 frame=6 source=1179648 tris=27648 culled=0 transformed=13824 raster=13519 sampled=12913 zpass_tris=10962 covered=125368 zpass_px=103808 render_us=4265 present_us=1936 total_us=6201
+HFRAME tier=1 frame=7 source=1179648 tris=27648 culled=0 transformed=13824 raster=13508 sampled=12873 zpass_tris=10925 covered=125359 zpass_px=103748 render_us=4837 present_us=2261 total_us=7098
+HFRAME tier=1 frame=8 source=1179648 tris=27648 culled=0 transformed=13824 raster=13504 sampled=12869 zpass_tris=10921 covered=125484 zpass_px=103759 render_us=4770 present_us=2202 total_us=6972
+HFRAME tier=1 frame=9 source=1179648 tris=27648 culled=0 transformed=13824 raster=13500 sampled=12890 zpass_tris=10927 covered=125373 zpass_px=103665 render_us=4311 present_us=2740 total_us=7051
+HFRAME tier=1 frame=10 source=1179648 tris=27648 culled=0 transformed=13824 raster=13501 sampled=12875 zpass_tris=10889 covered=125362 zpass_px=103609 render_us=5286 present_us=6345 total_us=11631
+HFRAME tier=1 frame=11 source=1179648 tris=27648 culled=0 transformed=13824 raster=13518 sampled=12845 zpass_tris=10875 covered=125256 zpass_px=103519 render_us=4920 present_us=1967 total_us=6887
+HFRAME tier=1 frame=12 source=1179648 tris=27648 culled=0 transformed=13824 raster=13488 sampled=12845 zpass_tris=10853 covered=125358 zpass_px=103540 render_us=4965 present_us=1889 total_us=6854
+HFRAME tier=1 frame=13 source=1179648 tris=27648 culled=0 transformed=13824 raster=13487 sampled=12838 zpass_tris=10851 covered=125258 zpass_px=103312 render_us=4930 present_us=2242 total_us=7172
+HFRAME tier=1 frame=14 source=1179648 tris=27648 culled=0 transformed=13824 raster=13493 sampled=12845 zpass_tris=10874 covered=125302 zpass_px=103174 render_us=4688 present_us=2494 total_us=7182
+HFRAME tier=1 frame=15 source=1179648 tris=27648 culled=0 transformed=13824 raster=13464 sampled=12832 zpass_tris=10855 covered=125348 zpass_px=103021 render_us=4718 present_us=1917 total_us=6635
+HFRAME tier=1 frame=16 source=1179648 tris=27648 culled=0 transformed=13824 raster=13514 sampled=12888 zpass_tris=10920 covered=125276 zpass_px=102779 render_us=4120 present_us=1950 total_us=6070
+HFRAME tier=1 frame=17 source=1179648 tris=27648 culled=0 transformed=13824 raster=13498 sampled=12895 zpass_tris=10878 covered=125214 zpass_px=102482 render_us=3995 present_us=3585 total_us=7580
+HFRAME tier=1 frame=18 source=1179648 tris=27648 culled=0 transformed=13824 raster=13510 sampled=12895 zpass_tris=10899 covered=125164 zpass_px=102207 render_us=5749 present_us=2299 total_us=8048
+HFRAME tier=1 frame=19 source=1179648 tris=27648 culled=0 transformed=13824 raster=13551 sampled=12922 zpass_tris=10912 covered=125160 zpass_px=102020 render_us=4293 present_us=3023 total_us=7316
+HFRAME tier=1 frame=20 source=1179648 tris=27648 culled=0 transformed=13824 raster=13487 sampled=12884 zpass_tris=10852 covered=125133 zpass_px=101805 render_us=4396 present_us=2441 total_us=6837
+HFRAME tier=1 frame=21 source=1179648 tris=27648 culled=0 transformed=13824 raster=13498 sampled=12891 zpass_tris=10834 covered=125146 zpass_px=101633 render_us=3580 present_us=2014 total_us=5594
+HFRAME tier=1 frame=22 source=1179648 tris=27648 culled=0 transformed=13824 raster=13520 sampled=12897 zpass_tris=10868 covered=125070 zpass_px=101579 render_us=4915 present_us=2148 total_us=7063
+HFRAME tier=1 frame=23 source=1179648 tris=27648 culled=0 transformed=13824 raster=13525 sampled=12906 zpass_tris=10898 covered=125016 zpass_px=101548 render_us=4916 present_us=2434 total_us=7350
+HFRAME tier=1 frame=24 source=1179648 tris=27648 culled=0 transformed=13824 raster=13492 sampled=12901 zpass_tris=10892 covered=125015 zpass_px=101672 render_us=4527 present_us=2629 total_us=7156
+HFRAME tier=1 frame=25 source=1179648 tris=27648 culled=0 transformed=13824 raster=13517 sampled=12854 zpass_tris=10804 covered=125093 zpass_px=101859 render_us=4563 present_us=2357 total_us=6920
+HFRAME tier=1 frame=26 source=1179648 tris=27648 culled=0 transformed=13824 raster=13506 sampled=12875 zpass_tris=10868 covered=125028 zpass_px=102062 render_us=4241 present_us=2004 total_us=6245
+HFRAME tier=1 frame=27 source=1179648 tris=27648 culled=0 transformed=13824 raster=13490 sampled=12897 zpass_tris=10854 covered=125011 zpass_px=102255 render_us=4972 present_us=2030 total_us=7002
+HFRAME tier=1 frame=28 source=1179648 tris=27648 culled=0 transformed=13824 raster=13492 sampled=12912 zpass_tris=10863 covered=125051 zpass_px=102508 render_us=5149 present_us=1835 total_us=6984
+HFRAME tier=1 frame=29 source=1179648 tris=27648 culled=0 transformed=13824 raster=13485 sampled=12937 zpass_tris=10907 covered=125110 zpass_px=102664 render_us=3909 present_us=2223 total_us=6132
+HFRAME tier=1 frame=30 source=1179648 tris=27648 culled=0 transformed=13824 raster=13488 sampled=12896 zpass_tris=10925 covered=125071 zpass_px=102729 render_us=5909 present_us=5723 total_us=11632
+HFRAME tier=1 frame=31 source=1179648 tris=27648 culled=0 transformed=13824 raster=13500 sampled=12906 zpass_tris=10960 covered=125061 zpass_px=102744 render_us=5140 present_us=2134 total_us=7274
+HFRAME tier=1 frame=32 source=1179648 tris=27648 culled=0 transformed=13824 raster=13493 sampled=12893 zpass_tris=10970 covered=125037 zpass_px=102764 render_us=3699 present_us=2076 total_us=5775
+HFRAME tier=1 frame=33 source=1179648 tris=27648 culled=0 transformed=13824 raster=13487 sampled=12881 zpass_tris=10955 covered=125035 zpass_px=102639 render_us=3710 present_us=1816 total_us=5526
+HFRAME tier=1 frame=34 source=1179648 tris=27648 culled=0 transformed=13824 raster=13471 sampled=12899 zpass_tris=11011 covered=125044 zpass_px=102618 render_us=4494 present_us=2375 total_us=6869
+HFRAME tier=1 frame=35 source=1179648 tris=27648 culled=0 transformed=13824 raster=13503 sampled=12881 zpass_tris=10996 covered=125073 zpass_px=102582 render_us=6281 present_us=4977 total_us=11258
+HFRAME tier=1 frame=36 source=1179648 tris=27648 culled=0 transformed=13824 raster=13496 sampled=12888 zpass_tris=11025 covered=125072 zpass_px=102466 render_us=6354 present_us=3838 total_us=10192
+HFRAME tier=1 frame=37 source=1179648 tris=27648 culled=0 transformed=13824 raster=13506 sampled=12848 zpass_tris=11003 covered=125014 zpass_px=102540 render_us=5876 present_us=4103 total_us=9979
+HFRAME tier=1 frame=38 source=1179648 tris=27648 culled=0 transformed=13824 raster=13482 sampled=12891 zpass_tris=11051 covered=125122 zpass_px=102755 render_us=5604 present_us=2226 total_us=7830
+HFRAME tier=1 frame=39 source=1179648 tris=27648 culled=0 transformed=13824 raster=13461 sampled=12886 zpass_tris=11063 covered=125143 zpass_px=102994 render_us=5481 present_us=2645 total_us=8126
+HFRAME tier=1 frame=40 source=1179648 tris=27648 culled=0 transformed=13824 raster=13461 sampled=12853 zpass_tris=11059 covered=125107 zpass_px=103287 render_us=4926 present_us=2911 total_us=7837
+HFRAME tier=1 frame=41 source=1179648 tris=27648 culled=0 transformed=13824 raster=13496 sampled=12867 zpass_tris=11112 covered=125093 zpass_px=103647 render_us=4462 present_us=1988 total_us=6450
+HFRAME tier=2 frame=0 source=1179648 tris=147456 culled=0 transformed=73728 raster=69103 sampled=55983 zpass_tris=46085 covered=127869 zpass_px=106514 render_us=9090 present_us=2825 total_us=11915
+HFRAME tier=2 frame=1 source=1179648 tris=147456 culled=0 transformed=73728 raster=69146 sampled=55861 zpass_tris=45870 covered=127864 zpass_px=106292 render_us=8907 present_us=2166 total_us=11073
+HFRAME tier=2 frame=2 source=1179648 tris=147456 culled=0 transformed=73728 raster=69180 sampled=55861 zpass_tris=45760 covered=127852 zpass_px=106147 render_us=9298 present_us=2099 total_us=11397
+HFRAME tier=2 frame=3 source=1179648 tris=147456 culled=0 transformed=73728 raster=69190 sampled=55825 zpass_tris=45736 covered=127823 zpass_px=105971 render_us=9181 present_us=2620 total_us=11801
+HFRAME tier=2 frame=4 source=1179648 tris=147456 culled=0 transformed=73728 raster=69200 sampled=55853 zpass_tris=45709 covered=127830 zpass_px=105881 render_us=8799 present_us=2150 total_us=10949
+HFRAME tier=2 frame=5 source=1179648 tris=147456 culled=0 transformed=73728 raster=69190 sampled=55838 zpass_tris=45562 covered=127921 zpass_px=105758 render_us=9332 present_us=2195 total_us=11527
+HFRAME tier=2 frame=6 source=1179648 tris=147456 culled=0 transformed=73728 raster=69252 sampled=55748 zpass_tris=45477 covered=127848 zpass_px=105595 render_us=7592 present_us=1978 total_us=9570
+HFRAME tier=2 frame=7 source=1179648 tris=147456 culled=0 transformed=73728 raster=69208 sampled=55803 zpass_tris=45445 covered=127887 zpass_px=105571 render_us=6636 present_us=3185 total_us=9821
+HFRAME tier=2 frame=8 source=1179648 tris=147456 culled=0 transformed=73728 raster=69243 sampled=55812 zpass_tris=45471 covered=127907 zpass_px=105523 render_us=6064 present_us=1758 total_us=7822
+HFRAME tier=2 frame=9 source=1179648 tris=147456 culled=0 transformed=73728 raster=69141 sampled=55772 zpass_tris=45482 covered=127895 zpass_px=105505 render_us=6122 present_us=3410 total_us=9532
+HFRAME tier=2 frame=10 source=1179648 tris=147456 culled=0 transformed=73728 raster=69191 sampled=55879 zpass_tris=45526 covered=127928 zpass_px=105510 render_us=8909 present_us=2224 total_us=11133
+HFRAME tier=2 frame=11 source=1179648 tris=147456 culled=0 transformed=73728 raster=69136 sampled=55803 zpass_tris=45516 covered=127856 zpass_px=105448 render_us=7654 present_us=2435 total_us=10089
+HFRAME tier=2 frame=12 source=1179648 tris=147456 culled=0 transformed=73728 raster=69184 sampled=55811 zpass_tris=45494 covered=127849 zpass_px=105379 render_us=7076 present_us=1769 total_us=8845
+HFRAME tier=2 frame=13 source=1179648 tris=147456 culled=0 transformed=73728 raster=69235 sampled=55830 zpass_tris=45514 covered=127867 zpass_px=105232 render_us=6835 present_us=2879 total_us=9714
+HFRAME tier=2 frame=14 source=1179648 tris=147456 culled=0 transformed=73728 raster=69240 sampled=55840 zpass_tris=45447 covered=127766 zpass_px=104962 render_us=7142 present_us=3317 total_us=10459
+HFRAME tier=2 frame=15 source=1179648 tris=147456 culled=0 transformed=73728 raster=69150 sampled=55849 zpass_tris=45391 covered=127805 zpass_px=104771 render_us=8863 present_us=4909 total_us=13772
+HFRAME tier=2 frame=16 source=1179648 tris=147456 culled=0 transformed=73728 raster=69132 sampled=55945 zpass_tris=45477 covered=127759 zpass_px=104512 render_us=7469 present_us=1986 total_us=9455
+HFRAME tier=2 frame=17 source=1179648 tris=147456 culled=0 transformed=73728 raster=69027 sampled=55950 zpass_tris=45449 covered=127669 zpass_px=104246 render_us=7544 present_us=2582 total_us=10126
+HFRAME tier=2 frame=18 source=1179648 tris=147456 culled=0 transformed=73728 raster=69087 sampled=55827 zpass_tris=45293 covered=127636 zpass_px=103961 render_us=7976 present_us=2178 total_us=10154
+HFRAME tier=2 frame=19 source=1179648 tris=147456 culled=0 transformed=73728 raster=69095 sampled=55885 zpass_tris=45242 covered=127580 zpass_px=103755 render_us=8543 present_us=3960 total_us=12503
+HFRAME tier=2 frame=20 source=1179648 tris=147456 culled=0 transformed=73728 raster=68968 sampled=55902 zpass_tris=45212 covered=127508 zpass_px=103515 render_us=8874 present_us=2196 total_us=11070
+HFRAME tier=2 frame=21 source=1179648 tris=147456 culled=0 transformed=73728 raster=69034 sampled=55863 zpass_tris=45104 covered=127539 zpass_px=103357 render_us=8787 present_us=2316 total_us=11103
+HFRAME tier=2 frame=22 source=1179648 tris=147456 culled=0 transformed=73728 raster=68987 sampled=55895 zpass_tris=45125 covered=127511 zpass_px=103296 render_us=7382 present_us=4397 total_us=11779
+HFRAME tier=2 frame=23 source=1179648 tris=147456 culled=0 transformed=73728 raster=69111 sampled=55945 zpass_tris=45205 covered=127446 zpass_px=103338 render_us=6698 present_us=5736 total_us=12434
+HFRAME tier=2 frame=24 source=1179648 tris=147456 culled=0 transformed=73728 raster=69033 sampled=55884 zpass_tris=45184 covered=127432 zpass_px=103433 render_us=14732 present_us=2682 total_us=17414
+HFRAME tier=2 frame=25 source=1179648 tris=147456 culled=0 transformed=73728 raster=69001 sampled=55920 zpass_tris=45339 covered=127516 zpass_px=103703 render_us=7250 present_us=1832 total_us=9082
+HFRAME tier=2 frame=26 source=1179648 tris=147456 culled=0 transformed=73728 raster=68961 sampled=55924 zpass_tris=45321 covered=127502 zpass_px=103902 render_us=9799 present_us=3154 total_us=12953
+HFRAME tier=2 frame=27 source=1179648 tris=147456 culled=0 transformed=73728 raster=69010 sampled=55873 zpass_tris=45335 covered=127509 zpass_px=104126 render_us=9166 present_us=2298 total_us=11464
+HFRAME tier=2 frame=28 source=1179648 tris=147456 culled=0 transformed=73728 raster=68839 sampled=56017 zpass_tris=45503 covered=127479 zpass_px=104305 render_us=7964 present_us=2311 total_us=10275
+HFRAME tier=2 frame=29 source=1179648 tris=147456 culled=0 transformed=73728 raster=68893 sampled=56055 zpass_tris=45587 covered=127564 zpass_px=104426 render_us=8410 present_us=2401 total_us=10811
+HFRAME tier=2 frame=30 source=1179648 tris=147456 culled=0 transformed=73728 raster=69009 sampled=56093 zpass_tris=45718 covered=127513 zpass_px=104494 render_us=9616 present_us=4950 total_us=14566
+HFRAME tier=2 frame=31 source=1179648 tris=147456 culled=0 transformed=73728 raster=68896 sampled=56019 zpass_tris=45759 covered=127518 zpass_px=104490 render_us=8203 present_us=2872 total_us=11075
+HFRAME tier=2 frame=32 source=1179648 tris=147456 culled=0 transformed=73728 raster=68812 sampled=55987 zpass_tris=45817 covered=127458 zpass_px=104478 render_us=8063 present_us=2206 total_us=10269
+HFRAME tier=2 frame=33 source=1179648 tris=147456 culled=0 transformed=73728 raster=68859 sampled=55959 zpass_tris=45858 covered=127496 zpass_px=104473 render_us=9137 present_us=3921 total_us=13058
+HFRAME tier=2 frame=34 source=1179648 tris=147456 culled=0 transformed=73728 raster=68928 sampled=56044 zpass_tris=46041 covered=127538 zpass_px=104470 render_us=9321 present_us=4218 total_us=13539
+HFRAME tier=2 frame=35 source=1179648 tris=147456 culled=0 transformed=73728 raster=68926 sampled=56044 zpass_tris=46059 covered=127591 zpass_px=104408 render_us=9338 present_us=2827 total_us=12165
+HFRAME tier=2 frame=36 source=1179648 tris=147456 culled=0 transformed=73728 raster=68872 sampled=56068 zpass_tris=46139 covered=127570 zpass_px=104344 render_us=6877 present_us=2099 total_us=8976
+HFRAME tier=2 frame=37 source=1179648 tris=147456 culled=0 transformed=73728 raster=69053 sampled=56079 zpass_tris=46281 covered=127621 zpass_px=104522 render_us=8750 present_us=2393 total_us=11143
+HFRAME tier=2 frame=38 source=1179648 tris=147456 culled=0 transformed=73728 raster=68902 sampled=55919 zpass_tris=46210 covered=127536 zpass_px=104590 render_us=6980 present_us=1933 total_us=8913
+HFRAME tier=2 frame=39 source=1179648 tris=147456 culled=0 transformed=73728 raster=68952 sampled=56014 zpass_tris=46419 covered=127622 zpass_px=104915 render_us=7332 present_us=2698 total_us=10030
+HFRAME tier=2 frame=40 source=1179648 tris=147456 culled=0 transformed=73728 raster=68813 sampled=55980 zpass_tris=46500 covered=127549 zpass_px=105147 render_us=7283 present_us=3808 total_us=11091
+HFRAME tier=2 frame=41 source=1179648 tris=147456 culled=0 transformed=73728 raster=68958 sampled=55988 zpass_tris=46595 covered=127614 zpass_px=105536 render_us=7461 present_us=1988 total_us=9449
+HFRAME tier=5 frame=0 source=1179648 tris=67584 culled=0 transformed=33792 raster=32381 sampled=28750 zpass_tris=23985 covered=126564 zpass_px=105505 render_us=5190 present_us=2401 total_us=7591
+HFRAME tier=5 frame=1 source=1179648 tris=67584 culled=0 transformed=33792 raster=32363 sampled=28731 zpass_tris=23901 covered=126599 zpass_px=105311 render_us=5730 present_us=2310 total_us=8040
+HFRAME tier=5 frame=2 source=1179648 tris=67584 culled=0 transformed=33792 raster=32366 sampled=28705 zpass_tris=23866 covered=126543 zpass_px=105151 render_us=6260 present_us=1826 total_us=8086
+HFRAME tier=5 frame=3 source=1179648 tris=67584 culled=0 transformed=33792 raster=32339 sampled=28767 zpass_tris=23880 covered=126571 zpass_px=104992 render_us=4972 present_us=1846 total_us=6818
+HFRAME tier=5 frame=4 source=1179648 tris=67584 culled=0 transformed=33792 raster=32354 sampled=28801 zpass_tris=23906 covered=126543 zpass_px=104866 render_us=4369 present_us=1981 total_us=6350
+HFRAME tier=5 frame=5 source=1179648 tris=67584 culled=0 transformed=33792 raster=32390 sampled=28825 zpass_tris=23849 covered=126609 zpass_px=104735 render_us=8373 present_us=6045 total_us=14418
+HFRAME tier=5 frame=6 source=1179648 tris=67584 culled=0 transformed=33792 raster=32401 sampled=28754 zpass_tris=23787 covered=126554 zpass_px=104558 render_us=7900 present_us=4083 total_us=11983
+HFRAME tier=5 frame=7 source=1179648 tris=67584 culled=0 transformed=33792 raster=32419 sampled=28832 zpass_tris=23802 covered=126547 zpass_px=104539 render_us=4771 present_us=3184 total_us=7955
+HFRAME tier=5 frame=8 source=1179648 tris=67584 culled=0 transformed=33792 raster=32428 sampled=28851 zpass_tris=23793 covered=126677 zpass_px=104519 render_us=7007 present_us=3489 total_us=10496
+HFRAME tier=5 frame=9 source=1179648 tris=67584 culled=0 transformed=33792 raster=32398 sampled=28875 zpass_tris=23805 covered=126621 zpass_px=104479 render_us=6942 present_us=2210 total_us=9152
+HFRAME tier=5 frame=10 source=1179648 tris=67584 culled=0 transformed=33792 raster=32426 sampled=28934 zpass_tris=23791 covered=126661 zpass_px=104433 render_us=6678 present_us=2264 total_us=8942
+HFRAME tier=5 frame=11 source=1179648 tris=67584 culled=0 transformed=33792 raster=32486 sampled=28955 zpass_tris=23799 covered=126549 zpass_px=104387 render_us=6614 present_us=2894 total_us=9508
+HFRAME tier=5 frame=12 source=1179648 tris=67584 culled=0 transformed=33792 raster=32485 sampled=28985 zpass_tris=23743 covered=126629 zpass_px=104392 render_us=5303 present_us=1778 total_us=7081
+HFRAME tier=5 frame=13 source=1179648 tris=62592 culled=0 transformed=31296 raster=30161 sampled=27126 zpass_tris=22254 covered=126457 zpass_px=104104 render_us=5329 present_us=2320 total_us=7649
+HFRAME tier=5 frame=14 source=1179648 tris=62592 culled=0 transformed=31296 raster=30171 sampled=27138 zpass_tris=22159 covered=126404 zpass_px=103905 render_us=5614 present_us=2366 total_us=7980
+HFRAME tier=5 frame=15 source=1179648 tris=62592 culled=0 transformed=31296 raster=30128 sampled=27124 zpass_tris=22029 covered=126461 zpass_px=103713 render_us=4600 present_us=2149 total_us=6749
+HFRAME tier=5 frame=16 source=1179648 tris=62592 culled=0 transformed=31296 raster=30148 sampled=27195 zpass_tris=22086 covered=126374 zpass_px=103452 render_us=4639 present_us=2115 total_us=6754
+HFRAME tier=5 frame=17 source=1179648 tris=62592 culled=0 transformed=31296 raster=30152 sampled=27228 zpass_tris=21961 covered=126304 zpass_px=103157 render_us=6065 present_us=2187 total_us=8252
+HFRAME tier=5 frame=18 source=1179648 tris=62592 culled=0 transformed=31296 raster=30141 sampled=27144 zpass_tris=21899 covered=126226 zpass_px=102851 render_us=5245 present_us=4601 total_us=9846
+HFRAME tier=5 frame=19 source=1179648 tris=62592 culled=0 transformed=31296 raster=30126 sampled=27183 zpass_tris=21843 covered=126184 zpass_px=102663 render_us=7379 present_us=5980 total_us=13359
+HFRAME tier=5 frame=20 source=1179648 tris=62592 culled=0 transformed=31296 raster=30093 sampled=27181 zpass_tris=21773 covered=126149 zpass_px=102454 render_us=6101 present_us=2045 total_us=8146
+HFRAME tier=5 frame=21 source=1179648 tris=62592 culled=0 transformed=31296 raster=30095 sampled=27125 zpass_tris=21644 covered=126132 zpass_px=102263 render_us=8875 present_us=2686 total_us=11561
+HFRAME tier=5 frame=22 source=1179648 tris=62592 culled=0 transformed=31296 raster=30128 sampled=27134 zpass_tris=21652 covered=126130 zpass_px=102250 render_us=5163 present_us=2651 total_us=7814
+HFRAME tier=5 frame=23 source=1179648 tris=62592 culled=0 transformed=31296 raster=30096 sampled=27100 zpass_tris=21671 covered=126025 zpass_px=102226 render_us=6429 present_us=2240 total_us=8669
+HFRAME tier=5 frame=24 source=1179648 tris=62592 culled=0 transformed=31296 raster=30094 sampled=27064 zpass_tris=21671 covered=126050 zpass_px=102384 render_us=6326 present_us=3613 total_us=9939
+HFRAME tier=5 frame=25 source=1179648 tris=62592 culled=0 transformed=31296 raster=30112 sampled=27040 zpass_tris=21638 covered=126127 zpass_px=102571 render_us=6324 present_us=4051 total_us=10375
+HFRAME tier=5 frame=26 source=1179648 tris=62592 culled=0 transformed=31296 raster=30066 sampled=27034 zpass_tris=21676 covered=126067 zpass_px=102800 render_us=5900 present_us=2261 total_us=8161
+HFRAME tier=5 frame=27 source=1179648 tris=62592 culled=0 transformed=31296 raster=30108 sampled=27000 zpass_tris=21648 covered=126136 zpass_px=103043 render_us=5885 present_us=2762 total_us=8647
+HFRAME tier=5 frame=28 source=1179648 tris=62592 culled=0 transformed=31296 raster=30012 sampled=27087 zpass_tris=21688 covered=126114 zpass_px=103231 render_us=5974 present_us=1924 total_us=7898
+HFRAME tier=5 frame=29 source=1179648 tris=62592 culled=0 transformed=31296 raster=29986 sampled=26992 zpass_tris=21612 covered=126167 zpass_px=103327 render_us=5832 present_us=2400 total_us=8232
+HFRAME tier=5 frame=30 source=1179648 tris=62592 culled=0 transformed=31296 raster=29988 sampled=26951 zpass_tris=21680 covered=126115 zpass_px=103388 render_us=6196 present_us=2163 total_us=8359
+HFRAME tier=5 frame=31 source=1179648 tris=62592 culled=0 transformed=31296 raster=30051 sampled=27024 zpass_tris=21803 covered=126158 zpass_px=103409 render_us=6414 present_us=2377 total_us=8791
+HFRAME tier=5 frame=32 source=1179648 tris=62592 culled=0 transformed=31296 raster=30029 sampled=26967 zpass_tris=21768 covered=126026 zpass_px=103350 render_us=6375 present_us=2937 total_us=9312
+HFRAME tier=5 frame=33 source=1179648 tris=62592 culled=0 transformed=31296 raster=29947 sampled=26924 zpass_tris=21738 covered=126047 zpass_px=103302 render_us=4743 present_us=2100 total_us=6843
+HFRAME tier=5 frame=34 source=1179648 tris=62592 culled=0 transformed=31296 raster=30023 sampled=26955 zpass_tris=21804 covered=126063 zpass_px=103283 render_us=6138 present_us=2310 total_us=8448
+HFRAME tier=5 frame=35 source=1179648 tris=62592 culled=0 transformed=31296 raster=30040 sampled=26988 zpass_tris=21791 covered=126165 zpass_px=103286 render_us=4596 present_us=1773 total_us=6369
+HFRAME tier=5 frame=36 source=1179648 tris=62592 culled=0 transformed=31296 raster=30013 sampled=26939 zpass_tris=21763 covered=126097 zpass_px=103186 render_us=5513 present_us=2093 total_us=7606
+HFRAME tier=5 frame=37 source=1179648 tris=62592 culled=0 transformed=31296 raster=30085 sampled=26943 zpass_tris=21749 covered=126091 zpass_px=103274 render_us=5447 present_us=1921 total_us=7368
+HFRAME tier=5 frame=38 source=1179648 tris=62592 culled=0 transformed=31296 raster=30087 sampled=26939 zpass_tris=21752 covered=126162 zpass_px=103458 render_us=5560 present_us=3177 total_us=8737
+HFRAME tier=5 frame=39 source=1179648 tris=62592 culled=0 transformed=31296 raster=30054 sampled=26956 zpass_tris=21791 covered=126163 zpass_px=103696 render_us=4381 present_us=1926 total_us=6307
+HFRAME tier=5 frame=40 source=1179648 tris=62592 culled=0 transformed=31296 raster=30094 sampled=26919 zpass_tris=21784 covered=126072 zpass_px=103944 render_us=4112 present_us=1650 total_us=5762
+HFRAME tier=5 frame=41 source=1179648 tris=62592 culled=0 transformed=31296 raster=30182 sampled=26992 zpass_tris=21896 covered=126205 zpass_px=104395 render_us=4478 present_us=1808 total_us=6286
+HFRAME tier=3 frame=0 source=1179648 tris=1179648 culled=0 transformed=589824 raster=345071 sampled=123998 zpass_tris=102741 covered=128609 zpass_px=107015 render_us=37990 present_us=2722 total_us=40712
+HFRAME tier=3 frame=1 source=1179648 tris=1179648 culled=0 transformed=589824 raster=345178 sampled=123787 zpass_tris=102392 covered=128582 zpass_px=106785 render_us=36439 present_us=2326 total_us=38765
+HFRAME tier=3 frame=2 source=1179648 tris=1179648 culled=0 transformed=589824 raster=345153 sampled=123941 zpass_tris=102370 covered=128597 zpass_px=106632 render_us=33654 present_us=2027 total_us=35681
+HFRAME tier=3 frame=3 source=1179648 tris=1179648 culled=0 transformed=589824 raster=345039 sampled=123819 zpass_tris=102121 covered=128551 zpass_px=106476 render_us=39017 present_us=2340 total_us=41357
+HFRAME tier=3 frame=4 source=1179648 tris=1179648 culled=0 transformed=589824 raster=344561 sampled=123692 zpass_tris=101881 covered=128590 zpass_px=106362 render_us=38564 present_us=2270 total_us=40834
+HFRAME tier=3 frame=5 source=1179648 tris=1179648 culled=0 transformed=589824 raster=344074 sampled=123712 zpass_tris=101766 covered=128612 zpass_px=106250 render_us=33025 present_us=2433 total_us=35458
+HFRAME tier=3 frame=6 source=1179648 tris=1179648 culled=0 transformed=589824 raster=344250 sampled=123663 zpass_tris=101537 covered=128598 zpass_px=106039 render_us=36402 present_us=1748 total_us=38150
+HFRAME tier=3 frame=7 source=1179648 tris=1179648 culled=0 transformed=589824 raster=343451 sampled=123739 zpass_tris=101622 covered=128630 zpass_px=106073 render_us=27606 present_us=1773 total_us=29379
+HFRAME tier=3 frame=8 source=1179648 tris=1179648 culled=0 transformed=589824 raster=343857 sampled=123604 zpass_tris=101455 covered=128582 zpass_px=105988 render_us=34045 present_us=5870 total_us=39915
+HFRAME tier=3 frame=9 source=1179648 tris=1179648 culled=0 transformed=589824 raster=343251 sampled=123547 zpass_tris=101382 covered=128584 zpass_px=105940 render_us=41049 present_us=9315 total_us=50364
+HFRAME tier=3 frame=10 source=1179648 tris=1179648 culled=0 transformed=589824 raster=342849 sampled=123658 zpass_tris=101432 covered=128634 zpass_px=105964 render_us=66168 present_us=7043 total_us=73211
+HFRAME tier=3 frame=11 source=1179648 tris=1179648 culled=0 transformed=589824 raster=342284 sampled=123587 zpass_tris=101405 covered=128610 zpass_px=105958 render_us=61351 present_us=36010 total_us=97361
+HFRAME tier=3 frame=12 source=1179648 tris=1179648 culled=0 transformed=589824 raster=341720 sampled=123538 zpass_tris=101291 covered=128606 zpass_px=105854 render_us=38886 present_us=4645 total_us=43531
+HFRAME tier=3 frame=13 source=1179648 tris=1179648 culled=0 transformed=589824 raster=341426 sampled=123475 zpass_tris=101073 covered=128607 zpass_px=105700 render_us=34694 present_us=2572 total_us=37266
+HFRAME tier=3 frame=14 source=1179648 tris=1179648 culled=0 transformed=589824 raster=341021 sampled=123465 zpass_tris=100823 covered=128556 zpass_px=105436 render_us=36069 present_us=2644 total_us=38713
+HFRAME tier=3 frame=15 source=1179648 tris=1179648 culled=0 transformed=589824 raster=340256 sampled=123501 zpass_tris=100764 covered=128584 zpass_px=105291 render_us=42234 present_us=2225 total_us=44459
+HFRAME tier=3 frame=16 source=1179648 tris=1179648 culled=0 transformed=589824 raster=340379 sampled=123219 zpass_tris=100280 covered=128435 zpass_px=104952 render_us=41839 present_us=5443 total_us=47282
+HFRAME tier=3 frame=17 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339673 sampled=123329 zpass_tris=100160 covered=128410 zpass_px=104729 render_us=41378 present_us=2397 total_us=43775
+HFRAME tier=3 frame=18 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339775 sampled=123323 zpass_tris=99874 covered=128409 zpass_px=104469 render_us=41208 present_us=6344 total_us=47552
+HFRAME tier=3 frame=19 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339431 sampled=123143 zpass_tris=99709 covered=128254 zpass_px=104227 render_us=61066 present_us=3937 total_us=65003
+HFRAME tier=3 frame=20 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339647 sampled=123157 zpass_tris=99439 covered=128251 zpass_px=104007 render_us=41198 present_us=3417 total_us=44615
+HFRAME tier=3 frame=21 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339667 sampled=123186 zpass_tris=99300 covered=128242 zpass_px=103832 render_us=29663 present_us=2285 total_us=31948
+HFRAME tier=3 frame=22 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339361 sampled=123261 zpass_tris=99298 covered=128222 zpass_px=103778 render_us=35750 present_us=2039 total_us=37789
+HFRAME tier=3 frame=23 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339278 sampled=123335 zpass_tris=99476 covered=128214 zpass_px=103856 render_us=37412 present_us=2716 total_us=40128
+HFRAME tier=3 frame=24 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339682 sampled=123452 zpass_tris=99656 covered=128234 zpass_px=103980 render_us=35155 present_us=2278 total_us=37433
+HFRAME tier=3 frame=25 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339439 sampled=123428 zpass_tris=99856 covered=128226 zpass_px=104187 render_us=34089 present_us=2677 total_us=36766
+HFRAME tier=3 frame=26 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339859 sampled=123296 zpass_tris=99951 covered=128160 zpass_px=104334 render_us=41637 present_us=2624 total_us=44261
+HFRAME tier=3 frame=27 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339810 sampled=123472 zpass_tris=100297 covered=128204 zpass_px=104575 render_us=40756 present_us=3510 total_us=44266
+HFRAME tier=3 frame=28 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339186 sampled=123428 zpass_tris=100465 covered=128181 zpass_px=104753 render_us=40938 present_us=2769 total_us=43707
+HFRAME tier=3 frame=29 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339257 sampled=123448 zpass_tris=100569 covered=128310 zpass_px=104938 render_us=41779 present_us=2455 total_us=44234
+HFRAME tier=3 frame=30 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339452 sampled=123284 zpass_tris=100531 covered=128183 zpass_px=104925 render_us=41320 present_us=3989 total_us=45309
+HFRAME tier=3 frame=31 source=1179648 tris=1179648 culled=0 transformed=589824 raster=338927 sampled=123311 zpass_tris=100561 covered=128218 zpass_px=104960 render_us=40779 present_us=3603 total_us=44382
+HFRAME tier=3 frame=32 source=1179648 tris=1179648 culled=0 transformed=589824 raster=338929 sampled=123261 zpass_tris=100559 covered=128174 zpass_px=104930 render_us=53818 present_us=7833 total_us=61651
+HFRAME tier=3 frame=33 source=1179648 tris=1179648 culled=0 transformed=589824 raster=338858 sampled=123213 zpass_tris=100500 covered=128192 zpass_px=104924 render_us=47000 present_us=3733 total_us=50733
+HFRAME tier=3 frame=34 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339506 sampled=123375 zpass_tris=100525 covered=128305 zpass_px=104968 render_us=36926 present_us=4312 total_us=41238
+HFRAME tier=3 frame=35 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339577 sampled=123314 zpass_tris=100460 covered=128308 zpass_px=104914 render_us=35474 present_us=7699 total_us=43173
+HFRAME tier=3 frame=36 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339476 sampled=123326 zpass_tris=100475 covered=128265 zpass_px=104846 render_us=37135 present_us=12986 total_us=50121
+HFRAME tier=3 frame=37 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339605 sampled=123312 zpass_tris=100540 covered=128334 zpass_px=105028 render_us=37280 present_us=6001 total_us=43281
+HFRAME tier=3 frame=38 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339253 sampled=123214 zpass_tris=100577 covered=128246 zpass_px=105067 render_us=43585 present_us=2509 total_us=46094
+HFRAME tier=3 frame=39 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339011 sampled=123375 zpass_tris=100979 covered=128344 zpass_px=105379 render_us=38920 present_us=4999 total_us=43919
+HFRAME tier=3 frame=40 source=1179648 tris=1179648 culled=0 transformed=589824 raster=338846 sampled=123329 zpass_tris=101264 covered=128265 zpass_px=105639 render_us=39693 present_us=4453 total_us=44146
+HFRAME tier=3 frame=41 source=1179648 tris=1179648 culled=0 transformed=589824 raster=339818 sampled=123164 zpass_tris=101413 covered=128373 zpass_px=106055 render_us=39853 present_us=26043 total_us=65896
+Heliograph: test complete
+Heliograph ready
+HRES width=640 height=360 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=22761 sampled=20222 zpass_tris=17619 covered=70457 zpass_px=63069 render_us=3061 present_us=12729 total_us=15790
+HRES width=640 height=360 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=22725 sampled=20197 zpass_tris=17674 covered=70536 zpass_px=63292 render_us=3513 present_us=9905 total_us=13418
+HRES width=640 height=360 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=22724 sampled=20235 zpass_tris=17734 covered=70602 zpass_px=63494 render_us=3859 present_us=2068 total_us=5927
+HRES width=640 height=360 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=22708 sampled=20189 zpass_tris=17760 covered=70655 zpass_px=63636 render_us=2713 present_us=1689 total_us=4402
+HRES width=640 height=360 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=22682 sampled=20162 zpass_tris=17749 covered=70718 zpass_px=63760 render_us=2591 present_us=1866 total_us=4457
+HRES width=640 height=360 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=22693 sampled=20095 zpass_tris=17662 covered=70765 zpass_px=63825 render_us=3079 present_us=4309 total_us=7388
+HRES width=640 height=360 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=22675 sampled=20048 zpass_tris=17596 covered=70819 zpass_px=63857 render_us=2808 present_us=2460 total_us=5268
+HRES width=640 height=360 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=22662 sampled=20028 zpass_tris=17559 covered=70870 zpass_px=63885 render_us=2949 present_us=3120 total_us=6069
+HRES width=640 height=360 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=22716 sampled=20002 zpass_tris=17493 covered=70933 zpass_px=63921 render_us=3936 present_us=4357 total_us=8293
+HRES width=640 height=360 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=22748 sampled=19942 zpass_tris=17429 covered=71000 zpass_px=63937 render_us=3867 present_us=3636 total_us=7503
+HRES width=640 height=360 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=22764 sampled=19946 zpass_tris=17390 covered=71093 zpass_px=63963 render_us=3644 present_us=6270 total_us=9914
+HRES width=640 height=360 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=22755 sampled=19923 zpass_tris=17304 covered=71147 zpass_px=63928 render_us=3858 present_us=2397 total_us=6255
+HRES width=1280 height=720 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=23153 sampled=22426 zpass_tris=19548 covered=281906 zpass_px=252301 render_us=25879 present_us=4887 total_us=30766
+HRES width=1280 height=720 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=23163 sampled=22418 zpass_tris=19641 covered=282185 zpass_px=253209 render_us=10031 present_us=2979 total_us=13010
+HRES width=1280 height=720 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=23147 sampled=22393 zpass_tris=19680 covered=282409 zpass_px=253967 render_us=10915 present_us=2879 total_us=13794
+HRES width=1280 height=720 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=23158 sampled=22389 zpass_tris=19752 covered=282666 zpass_px=254634 render_us=8493 present_us=4433 total_us=12926
+HRES width=1280 height=720 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=23155 sampled=22383 zpass_tris=19762 covered=282822 zpass_px=255001 render_us=11978 present_us=10523 total_us=22501
+HRES width=1280 height=720 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=23153 sampled=22359 zpass_tris=19728 covered=283108 zpass_px=255300 render_us=8623 present_us=2560 total_us=11183
+HRES width=1280 height=720 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=23133 sampled=22320 zpass_tris=19675 covered=283267 zpass_px=255429 render_us=7765 present_us=2679 total_us=10444
+HRES width=1280 height=720 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=23104 sampled=22342 zpass_tris=19659 covered=283546 zpass_px=255601 render_us=7586 present_us=3383 total_us=10969
+HRES width=1280 height=720 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=23128 sampled=22325 zpass_tris=19632 covered=283818 zpass_px=255752 render_us=10041 present_us=2723 total_us=12764
+HRES width=1280 height=720 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=23154 sampled=22328 zpass_tris=19596 covered=284038 zpass_px=255794 render_us=7468 present_us=2845 total_us=10313
+HRES width=1280 height=720 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=23095 sampled=22305 zpass_tris=19545 covered=284279 zpass_px=255764 render_us=7230 present_us=5740 total_us=12970
+HRES width=1280 height=720 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=23095 sampled=22314 zpass_tris=19483 covered=284548 zpass_px=255695 render_us=8380 present_us=3609 total_us=11989
+HRES width=1920 height=1080 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=23244 sampled=22892 zpass_tris=19969 covered=634398 zpass_px=567822 render_us=33033 present_us=3814 total_us=36847
+HRES width=1920 height=1080 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=23215 sampled=22862 zpass_tris=20031 covered=634963 zpass_px=569772 render_us=20628 present_us=3843 total_us=24471
+HRES width=1920 height=1080 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=23238 sampled=22853 zpass_tris=20057 covered=635490 zpass_px=571462 render_us=20759 present_us=3917 total_us=24676
+HRES width=1920 height=1080 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=23219 sampled=22866 zpass_tris=20164 covered=636023 zpass_px=572947 render_us=20998 present_us=4699 total_us=25697
+HRES width=1920 height=1080 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=23201 sampled=22829 zpass_tris=20155 covered=636473 zpass_px=573821 render_us=20848 present_us=4262 total_us=25110
+HRES width=1920 height=1080 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=23225 sampled=22841 zpass_tris=20176 covered=637035 zpass_px=574489 render_us=20861 present_us=4652 total_us=25513
+HRES width=1920 height=1080 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=23200 sampled=22841 zpass_tris=20141 covered=637563 zpass_px=574897 render_us=17691 present_us=3478 total_us=21169
+HRES width=1920 height=1080 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=23179 sampled=22803 zpass_tris=20079 covered=638006 zpass_px=575181 render_us=19319 present_us=4283 total_us=23602
+HRES width=1920 height=1080 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=23201 sampled=22788 zpass_tris=20056 covered=638587 zpass_px=575474 render_us=19002 present_us=4182 total_us=23184
+HRES width=1920 height=1080 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=23205 sampled=22800 zpass_tris=20028 covered=639105 zpass_px=575548 render_us=18048 present_us=8089 total_us=26137
+HRES width=1920 height=1080 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=23182 sampled=22804 zpass_tris=20004 covered=639689 zpass_px=575523 render_us=21537 present_us=5898 total_us=27435
+HRES width=1920 height=1080 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=23163 sampled=22782 zpass_tris=19911 covered=640312 zpass_px=575364 render_us=20352 present_us=5472 total_us=25824
+HRES width=2560 height=1440 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=23262 sampled=23046 zpass_tris=20117 covered=1127767 zpass_px=1009429 render_us=220257 present_us=11712 total_us=231969
+HRES width=2560 height=1440 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=23241 sampled=23037 zpass_tris=20190 covered=1128854 zpass_px=1012929 render_us=32582 present_us=5289 total_us=37871
+HRES width=2560 height=1440 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=23253 sampled=23024 zpass_tris=20219 covered=1129847 zpass_px=1016018 render_us=28078 present_us=4534 total_us=32612
+HRES width=2560 height=1440 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=23242 sampled=23032 zpass_tris=20314 covered=1130720 zpass_px=1018572 render_us=32316 present_us=5444 total_us=37760
+HRES width=2560 height=1440 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=23229 sampled=23017 zpass_tris=20337 covered=1131566 zpass_px=1020170 render_us=27069 present_us=10297 total_us=37366
+HRES width=2560 height=1440 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=23240 sampled=23024 zpass_tris=20340 covered=1132533 zpass_px=1021261 render_us=26450 present_us=6037 total_us=32487
+HRES width=2560 height=1440 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=23247 sampled=23000 zpass_tris=20300 covered=1133388 zpass_px=1021985 render_us=32228 present_us=6123 total_us=38351
+HRES width=2560 height=1440 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=23211 sampled=22972 zpass_tris=20245 covered=1134268 zpass_px=1022583 render_us=28864 present_us=4281 total_us=33145
+HRES width=2560 height=1440 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=23237 sampled=22992 zpass_tris=20228 covered=1135350 zpass_px=1023128 render_us=29335 present_us=5023 total_us=34358
+HRES width=2560 height=1440 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=23231 sampled=22994 zpass_tris=20201 covered=1136283 zpass_px=1023277 render_us=26178 present_us=4580 total_us=30758
+HRES width=2560 height=1440 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=23195 sampled=22967 zpass_tris=20159 covered=1137314 zpass_px=1023229 render_us=27909 present_us=9807 total_us=37716
+HRES width=2560 height=1440 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=23164 sampled=22955 zpass_tris=20084 covered=1138370 zpass_px=1022903 render_us=33230 present_us=5815 total_us=39045
+HRES width=2560 height=1600 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=23284 sampled=23106 zpass_tris=20163 covered=1391890 zpass_px=1245775 render_us=47409 present_us=17571 total_us=64980
+HRES width=2560 height=1600 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=23262 sampled=23088 zpass_tris=20237 covered=1393357 zpass_px=1250235 render_us=44560 present_us=20120 total_us=64680
+HRES width=2560 height=1600 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=23248 sampled=23050 zpass_tris=20237 covered=1394388 zpass_px=1253907 render_us=42967 present_us=5936 total_us=48903
+HRES width=2560 height=1600 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=23253 sampled=23092 zpass_tris=20356 covered=1395553 zpass_px=1257103 render_us=38320 present_us=5439 total_us=43759
+HRES width=2560 height=1600 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=23229 sampled=23077 zpass_tris=20381 covered=1396546 zpass_px=1259069 render_us=33435 present_us=4610 total_us=38045
+HRES width=2560 height=1600 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=23254 sampled=23087 zpass_tris=20396 covered=1397697 zpass_px=1260394 render_us=35424 present_us=5436 total_us=40860
+HRES width=2560 height=1600 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=23227 sampled=23044 zpass_tris=20326 covered=1398766 zpass_px=1261282 render_us=33433 present_us=4581 total_us=38014
+HRES width=2560 height=1600 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=23227 sampled=23030 zpass_tris=20289 covered=1399983 zpass_px=1262078 render_us=35804 present_us=5750 total_us=41554
+HRES width=2560 height=1600 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=23246 sampled=23038 zpass_tris=20270 covered=1401232 zpass_px=1262716 render_us=37964 present_us=6958 total_us=44922
+HRES width=2560 height=1600 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=23221 sampled=23021 zpass_tris=20228 covered=1402325 zpass_px=1262875 render_us=43841 present_us=5428 total_us=49269
+HRES width=2560 height=1600 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=23201 sampled=23034 zpass_tris=20208 covered=1403617 zpass_px=1262859 render_us=40369 present_us=4685 total_us=45054
+HRES width=2560 height=1600 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=23169 sampled=23000 zpass_tris=20128 covered=1404994 zpass_px=1262474 render_us=40903 present_us=4686 total_us=45589
+HRES width=3840 height=2160 frame=0 source=49152 tris=49152 culled=0 transformed=24576 raster=23275 sampled=23180 zpass_tris=20236 covered=2537544 zpass_px=2271269 render_us=207813 present_us=8019 total_us=215832
+HRES width=3840 height=2160 frame=1 source=49152 tris=49152 culled=0 transformed=24576 raster=23254 sampled=23148 zpass_tris=20304 covered=2540121 zpass_px=2279259 render_us=69091 present_us=7838 total_us=76929
+HRES width=3840 height=2160 frame=2 source=49152 tris=49152 culled=0 transformed=24576 raster=23266 sampled=23143 zpass_tris=20324 covered=2542178 zpass_px=2286067 render_us=68330 present_us=7758 total_us=76088
+HRES width=3840 height=2160 frame=3 source=49152 tris=49152 culled=0 transformed=24576 raster=23255 sampled=23161 zpass_tris=20427 covered=2544297 zpass_px=2291921 render_us=65251 present_us=10326 total_us=75577
+HRES width=3840 height=2160 frame=4 source=49152 tris=49152 culled=0 transformed=24576 raster=23241 sampled=23153 zpass_tris=20468 covered=2546080 zpass_px=2295457 render_us=75844 present_us=7451 total_us=83295
+HRES width=3840 height=2160 frame=5 source=49152 tris=49152 culled=0 transformed=24576 raster=23257 sampled=23157 zpass_tris=20460 covered=2548253 zpass_px=2297941 render_us=68212 present_us=8579 total_us=76791
+HRES width=3840 height=2160 frame=6 source=49152 tris=49152 culled=0 transformed=24576 raster=23256 sampled=23142 zpass_tris=20412 covered=2550215 zpass_px=2299582 render_us=69074 present_us=8569 total_us=77643
+HRES width=3840 height=2160 frame=7 source=49152 tris=49152 culled=0 transformed=24576 raster=23251 sampled=23133 zpass_tris=20379 covered=2552363 zpass_px=2300926 render_us=83363 present_us=11195 total_us=94558
+HRES width=3840 height=2160 frame=8 source=49152 tris=49152 culled=0 transformed=24576 raster=23261 sampled=23142 zpass_tris=20366 covered=2554662 zpass_px=2302096 render_us=92072 present_us=13555 total_us=105627
+HRES width=3840 height=2160 frame=9 source=49152 tris=49152 culled=0 transformed=24576 raster=23248 sampled=23132 zpass_tris=20325 covered=2556673 zpass_px=2302395 render_us=68892 present_us=9899 total_us=78791
+HRES width=3840 height=2160 frame=10 source=49152 tris=49152 culled=0 transformed=24576 raster=23215 sampled=23113 zpass_tris=20284 covered=2558980 zpass_px=2302282 render_us=232998 present_us=12796 total_us=245794
+HRES width=3840 height=2160 frame=11 source=49152 tris=49152 culled=0 transformed=24576 raster=23176 sampled=23069 zpass_tris=20199 covered=2561498 zpass_px=2301675 render_us=77078 present_us=9662 total_us=86740
+Heliograph: test complete

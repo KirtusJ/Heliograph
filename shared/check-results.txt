@@ -1,0 +1,55 @@
+use results
+
+# Deterministic timing data. The two huge warm-ups must never appear in
+# the report. Display and draw run in opposite directions so the median
+# of the totals cannot be confused with ordering one of the columns.
+fn feed(r,k,count) {
+    t = hg_state() hg_key(t,k)
+    n = 42
+    if k == 'r' { n = 12 }
+    for i in 0 .. count {
+        j = i%n-2
+        draw = (n-2-j)*1000 + i/n
+        show = (j+1)*100
+        if j < 0 { draw = 99999999 show = 99999999 }
+        done = hg_record(r,t,draw,show)
+        if done != (i == 6*n-1) { stop("wrong completion at ",decimal(i)) }
+        hg_next(t)
+    }
+}
+fn expect(b,j,v) {
+    if get8(b,j*8) != v { stop("metric ",decimal(j)," wanted ",decimal(v)," got ",decimal(get8(b,j*8))) }
+}
+fn main() {
+    r = hg_stats()
+    feed(r,'b',251)
+    if r[0] != 0 { stop("published a partial run") }
+    feed(r,'b',252)
+    if r[0] != 1 { stop("missing geometry report") }
+    for i in 0 .. 6 {
+        expect(r[1],5*i,20500+i)
+        expect(r[1],5*i+1,2050)
+        expect(r[1],5*i+2,22550+i)
+        expect(r[1],5*i+3,38300+i)
+        expect(r[1],5*i+4,40100+i)
+    }
+    last = join(r[1])
+    feed(r,'r',71)
+    if r[0] != 1 or last != r[1] { stop("a cancelled test replaced the report") }
+    t = hg_state() hg_key(t,'r') t[5] = 19
+    hg_record(r,t,40000,60000)
+    t[5] = 71
+    if hg_record(r,t,40000,60000) or last != r[1] { stop("out of sequence run accepted") }
+    feed(r,'r',72)
+    if r[0] != 2 { stop("missing resolution report") }
+    for i in 0 .. 6 {
+        expect(r[1],5*i,5500+i) expect(r[1],5*i+1,550)
+        expect(r[1],5*i+2,6050+i) expect(r[1],5*i+3,10100+i)
+        expect(r[1],5*i+4,10100+i)
+    }
+    if hg_ms(1995) != "2.00" or hg_ms(1005) != "1.01" { stop("rounding") }
+    p = bytes(HG_PIXELS*2)
+    hg_panel(r,p)
+    if p[HG_PIXELS:len(p)] != bytes(HG_PIXELS) { stop("wrote into depth") }
+    put("PASS  warm-ups, medians, nearest-rank p95, maxima, cancellation, incomplete runs and footer limits\n")
+}

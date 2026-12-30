@@ -1,0 +1,51 @@
+# Window handles and system addresses stay in the gate.
+0 0 - SetProcessDPIAware
+1 0 module GetModuleHandleA 0
+2 0 cursor LoadCursorA 0 32512
+3 0 - RegisterClassA &wc
+4 16 window CreateWindowExA 0 &title &title 0x10cf0000 +0 +4 +8 +12 0 0 *module 0
+5 64 - PeekMessageA buf 0 0 0 1
+6 64 - DispatchMessageA buf
+7 0 dc GetDC *window
+8 16 - GetClientRect *window buf
+10 4 - Sleep +0
+11 0 - ReleaseDC *window *dc
+12 0 - DestroyWindow *window
+13 0 - IsWindow *window
+14 16 - FillRect *dc buf *black
+16 0 - PostMessageA *window 256 77 1
+17 0 window CreateWindowExA 0 &title &title 0x00cf0000 0x80000000 0 976 579 0 0 *module 0
+18 0 black GetStockObject 4
+19 16 - @viewport +0 +4 +8 +12
+20 8 - QueryPerformanceFrequency buf
+21 8 - QueryPerformanceCounter buf
+22 0 testdc CreateCompatibleDC *dc
+23 0 bmp CreateCompatibleBitmap *dc 640 360
+24 0 prior SelectObject *testdc *bmp
+25 921600 - StretchDIBits *testdc 0 0 640 360 0 0 640 360 buf &bitmap0 0 0x00cc0020
+26 8 - GetPixel *testdc +0 +4
+27 0 - SelectObject *testdc *prior
+28 0 - DeleteDC *testdc
+29 0 - DeleteObject *bmp
+30 0 icon LoadIconA *module 1
+31 0 - IsIconic *window
+# Full-size presentation. Checked pitches, extents, and labels per resolution.
+50 921600 - StretchDIBits *dc *dx *dy *dw *dh 0 0 640 360 buf &bitmap0 0 0x00cc0020
+51 3686400 - StretchDIBits *dc *dx *dy *dw *dh 0 0 1280 720 buf &bitmap1 0 0x00cc0020
+52 8294400 - StretchDIBits *dc *dx *dy *dw *dh 0 0 1920 1080 buf &bitmap2 0 0x00cc0020
+53 14745600 - StretchDIBits *dc *dx *dy *dw *dh 0 0 2560 1440 buf &bitmap3 0 0x00cc0020
+54 16384000 - StretchDIBits *dc *dx *dy *dw *dh 0 0 2560 1600 buf &bitmap4 0 0x00cc0020
+55 33177600 - StretchDIBits *dc *dx *dy *dw *dh 0 0 3840 2160 buf &bitmap5 0 0x00cc0020
+70 0 - SetWindowTextA *window &title
+71 0 - SetWindowTextA *window &title0
+72 0 - SetWindowTextA *window &title1
+73 0 - SetWindowTextA *window &title2
+74 0 - SetWindowTextA *window &title3
+75 0 - SetWindowTextA *window &title4
+76 0 - SetWindowTextA *window &title5
+32 0 - ShowWindow *window 1
+33 0 - UpdateWindow *window
+34 0 - IsWindowVisible *window
+35 16 - SystemParametersInfoA 48 0 buf 0
+36 16 - AdjustWindowRectEx buf 0x00cf0000 0 0
+37 0 focus GetFocus

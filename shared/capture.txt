@@ -1,0 +1,56 @@
+use lab, results
+# A top-down uncompressed Windows bitmap. Save via --output so the
+# program itself needs neither filesystem nor clock powers.
+fn header(w,h) {
+    b = bytes(54)
+    paste(b,0,"BM")
+    set4(b,2,54+w*h*4)
+    set4(b,10,54)
+    set4(b,14,40)
+    set4(b,18,w) set4(b,22,-h)
+    set2(b,26,1) set2(b,28,32)
+    set4(b,34,w*h*4)
+    put(b)
+}
+fn value(b,limit) {
+    if kind(b) != 2 or len(b) == 0 or len(b) > 4 { stop("expected a decimal argument") }
+    for i in 0 .. len(b) { if b[i] < '0' or b[i] > '9' { stop("expected digits") } }
+    n = number(b)
+    if n > limit { stop("capture value out of range") }
+    return n
+}
+fn large(s,index,t) {
+    dim = hg_dimensions(index)
+    w = dim & 65535 h = dim >> 16
+    f = bytes(w*h*8)
+    hg_fill(f,w*h*4)
+    hg_camera(s[9],w,h)
+    hg_translate(s[9],0,0,5300)
+    hg_rotate(s,1010,t[1],76)
+    hg_submit(s,f,2,t[2])
+    header(w,h)
+    put(f[0:w*h*4])
+}
+fn main(pack,mode,angle,material) {
+    if kind(mode) != 2 { stop("capture expects PACK MODE ANGLE MATERIAL") }
+    s = hg_open(pack)
+    t = hg_state()
+    t[1] = value(angle,1023)
+    t[2] = value(material,2)
+    if mode == "hd" or mode == "qhd" or mode == "4k" {
+        index = 2
+        if mode == "qhd" { index = 3 }
+        if mode == "4k" { index = 5 }
+        large(s,index,t)
+        return 0
+    }
+    ink = len(mode) == 4 and mode[0:3] == "lab"
+    if ink { mode = mode[3:4] }
+    t[0] = value(mode,6)
+    if t[0] == 0 { stop("expected scene 1 to 6") }
+    p = hg_render(s,t)
+    if ink { hg_hud(p,t,hg_counts(s)) hg_guide(hg_stats(),t,p) }
+    header(640,360)
+    put(p[0:HG_PIXELS])
+    return 0
+}

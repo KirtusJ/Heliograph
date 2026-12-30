@@ -1,0 +1,146 @@
+use keys
+# Windows x64. All window handles, callbacks and pointers live in the gate.
+# GetCommandLineW is converted to UTF-8 by Humboldt. Only a final mode flag
+# is recognized. No file or command is opened based on these words.
+fn os_flag(flag) {
+    a = host(5,-1)
+    if kind(a) != 2 or len(a) <= len(flag) { return 0 }
+    # cmd.exe can leave spaces before a redirection in GetCommandLineW.
+    # Accept trailing spaces and tabs and one quoted final option.
+    end = len(a)
+    while end > 0 and (a[end-1] == 32 or a[end-1] == 9) { end -= 1 }
+    quoted = end > 0 and a[end-1] == 34
+    if quoted { end -= 1 }
+    if end <= len(flag) { return 0 }
+    start = end-len(flag)
+    if a[start:end] != flag { return 0 }
+    if quoted {
+        if a[start-1] != 34 { return 0 }
+        start -= 1
+    }
+    return start > 0 and (a[start-1] == 32 or a[start-1] == 9)
+}
+fn os_hz(d) {
+    b = d[D_CLOCK]
+    if host(7,20,b) == 0 { stop("QueryPerformanceFrequency failed") }
+    return get8(b,0)
+}
+fn os_now(d) {
+    b = d[D_CLOCK]
+    if host(7,21,b) == 0 { stop("QueryPerformanceCounter failed") }
+    return get8(b,0)
+}
+# Center an integer-scale client whenever the usable work area allows
+# it. Account for the actual title bar and border before sizing.
+fn os_default_size() {
+    area = bytes(16)
+    if not host(7,35,area) {
+        set4(area,8,1024) set4(area,12,640)
+    }
+    x = signed(get4(area,0),32) y = signed(get4(area,4),32)
+    width = signed(get4(area,8),32)-x
+    height = signed(get4(area,12),32)-y
+    r = bytes(16)
+    if not host(7,36,r) { set4(r,8,16) set4(r,12,39) }
+    fw = signed(get4(r,8),32)-signed(get4(r,0),32)
+    fh = signed(get4(r,12),32)-signed(get4(r,4),32)
+    w = 640
+    if width-fw >= 960 and height-fh >= 540 { w = 960 }
+    if width-fw >= 1280 and height-fh >= 720 { w = 1280 }
+    h = w*9/16+fh w += fw
+    if width > w { x += (width-w)/2 }
+    if height > h { y += (height-h)/2 }
+    set4(r,0,x) set4(r,4,y) set4(r,8,w) set4(r,12,h)
+    return r
+}
+fn os_open(d,test) {
+    host(7,0,"")
+    if not host(7,1,"") or not host(7,2,"") or not host(7,18,"") { return 0 }
+    host(7,30,"")
+    if host(7,3,"") & 65535 == 0 { return 0 }
+    if test {
+        if not host(7,17,"") { return 0 }
+    } else if not host(7,4,os_default_size()) { return 0 }
+    # A successful memory DC test alone cannot establish window visibility.
+    if not test {
+        host(7,32,"") host(7,33,"")
+        if not host(7,34,"") { return 0 }
+    }
+    return host(7,7,"")
+}
+fn os_close(d) {
+    if host(7,13,"") {
+        host(7,11,"")
+        host(7,12,"")
+    }
+}
+fn os_event(d,t) {
+    e = d[D_EVENT]
+    if host(7,5,e) == 0 {
+        if not host(7,13,"") { return 27 }
+        if (d[D_LEFT] or d[D_RIGHT]) and not host(7,37,"") { release_keys(d) }
+        mini = host(7,31,"") != 0
+        if mini != d[D_MIN] { d[D_DIRTY] = 1 d[D_MIN] = mini }
+        return -1
+    }
+    ty = get4(e,8)
+    if ty == 16 or ty == 18 or ty == 2 { return 27 }
+    if ty == 256 or ty == 257 {
+        if ty == 256 and get4(e,24) & (1 << 30) != 0 { return 0 }
+        k = hg_vk(get4(e,16))
+        return event_key(d,k,ty == 256)
+    }
+    if ty == 8 { release_keys(d) }
+    if ty == 5 or ty == 15 or ty == 7 { d[D_DIRTY] = 1 }
+    if ty == 5 { d[D_MIN] = get4(e,16) == 1 }
+    if ty == 513 {
+        v = d[D_VIEW]
+        if get4(v,8) == 0 or get4(v,12) == 0 { return 0 }
+        x = signed(get2(e,24),16)-get4(v,0)
+        y = signed(get2(e,26),16)-get4(v,4)
+        if x < 0 or y < 0 { return 0 }
+        return pointing(d,t,x*640/get4(v,8),y*360/get4(v,12))
+    }
+    host(7,6,e)
+    return 0
+}
+fn os_target(d,level) {
+    paste(d[D_VIEW],0,bytes(16))
+    return 1
+}
+fn os_show(d,f) {
+    rect = bytes(16)
+    if not host(7,8,rect) { return 0 }
+    w = get4(rect,8) h = get4(rect,12)
+    if w < 2 or h < 2 { return 1 }
+    x = w y = h
+    dim = hg_dimensions(d[D_SIZE])
+    a = dim & 65535 b = dim >> 16
+    if w*b > h*a { x = h*a/b } else { y = w*b/a }
+    if x < 1 or y < 1 { return 1 }
+    v = d[D_VIEW]
+    if get4(v,8) != x or get4(v,12) != y or get4(v,0) != (w-x)/2 or get4(v,4) != (h-y)/2 {
+        host(7,14,rect)
+        set4(v,0,(w-x)/2) set4(v,4,(h-y)/2)
+        set4(v,8,x) set4(v,12,y)
+        host(7,19,v)
+    }
+    # Zero scan lines can also mean an occluded or minimized window.
+    return signed(host(7,50+d[D_SIZE],f),32) != -1
+}
+fn os_test_event(d) { return host(7,16,"") != 0 }
+fn os_readback(d,f) {
+    if not host(7,22,"") or not host(7,23,"") or not host(7,24,"") { return 0 }
+    lines = signed(host(7,25,f),32)
+    ok = lines == 360 or lines == -360
+    point = bytes(8)
+    for i in 0 .. 256 {
+        x = (i*71+37)%640 y = (i*41+5)%360
+        set4(point,0,x) set4(point,4,y)
+        rgb = get4(f,(y*640+x)*4)
+        bgr = (rgb & 255)*65536 | (rgb & 0xff00) | (rgb >> 16)
+        if host(7,26,point) & 0xffffffff != bgr { ok = 0 }
+    }
+    host(7,27,"") host(7,28,"") host(7,29,"")
+    return ok
+}

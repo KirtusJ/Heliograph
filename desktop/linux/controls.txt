@@ -1,0 +1,25 @@
+Heliograph
+==========
+
+Run heliograph-lab from a terminal or launch Heliograph from Graphics.
+
+1     Studio, 6,144 triangles
+2–4   24 objects with low, medium or full mesh detail
+5     Studio, 49,152 triangles
+6     24 objects with detail selected from projected error
+M     Cycle through gold, jade and titanium
+Space Hold or resume rotation
+← →   Rotate manually
+H     Hide or show the overlay
+B     Geometry benchmark
+R     Resolution test through 3840 by 2160
+T     Instructions or the last complete timing table
+Esc   Close the window
+
+Click a material swatch or the footer controls. Use 1–6 during a test
+to return to the lab. T preserves the previous complete result if a
+later test is cancelled. Frame counters are also sent to standard error.
+The resolution test adjusts the render buffer and fits it to the window.
+
+For scripted runs use --self-test, --benchmark or --resolutions.
+The latter two close automatically after the last frame.

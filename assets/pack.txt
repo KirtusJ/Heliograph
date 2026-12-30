@@ -1,0 +1,32 @@
+# Repack the original Heliograph baker's files. No floating point or
+# geometry generation takes place on the target. See ASSETS.md.
+fn need(name,n) {
+    b = read(name)
+    if kind(b) != 2 or len(b) != n { stop("missing or wrong size: ",name) }
+    return b
+}
+fn mesh(name,n) {
+    h = bytes(12)
+    set4(h,0,n) set4(h,4,n*2) set4(h,8,1940)
+    return join(h,need(join(name,".v"),n*9),need(join(name,".i"),n*12))
+}
+fn sines() {
+    s = read("sine.rs")
+    if kind(s) != 2 or count(s,',') != 1024 { stop("bad sine table") }
+    out = bytes(2048)
+    j = 1
+    for i in 0 .. 1024 {
+        k = find(s,',',j)
+        v = number(s[j:k])
+        if v < -16384 or v > 16384 { stop("bad Q14 value") }
+        set2(out,2*i,v)
+        j = k+1
+    }
+    return out
+}
+fn main() {
+    if read("errors.rs") != "[48, 9, 0]" { stop("LOD bounds changed") }
+    put("HG01",sines(),need("mat0",65536),need("mat1",65536),need("mat2",65536))
+    put(mesh("low",576),mesh("mid",3072),mesh("high",24576))
+    return 0
+}

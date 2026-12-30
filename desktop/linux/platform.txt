@@ -1,0 +1,84 @@
+use keys
+# Linux x86-64. SDL2 maps mouse events through the same logical
+# viewport as the renderer, including pillarbox and letterbox margins.
+fn os_flag(flag) {
+    a = host(5,1)
+    return kind(a) == 2 and a == flag
+}
+fn os_hz(d) { return host(7,18,"") }
+fn os_now(d) { return host(7,19,"") }
+fn os_default_size() {
+    rect = bytes(16)
+    size = bytes(8)
+    w = 960
+    if host(7,23,rect) == 0 {
+        if get4(rect,8) >= 1296 and get4(rect,12) >= 766 { w = 1280 }
+        if get4(rect,8) < 976 or get4(rect,12) < 586 { w = 640 }
+    }
+    set4(size,0,w) set4(size,4,w*9/16)
+    return size
+}
+fn os_open(d,test) {
+    if host(7,0,"") != 0 { return 0 }
+    if test {
+        if not host(7,17,"") { return 0 }
+    } else if not host(7,1,os_default_size()) { return 0 }
+    if host(7,20,host(6,13,6)) { host(7,21,"") host(7,22,"") }
+    if not host(7,2,"") { return 0 }
+    if host(7,3,"") != 0 { return 0 }
+    return host(7,4,"")
+}
+fn os_close(d) {
+    host(7,11,"") host(7,12,"") host(7,13,"") host(7,14,"")
+}
+fn os_event(d,t) {
+    e = d[D_EVENT]
+    if host(7,5,e) == 0 { return -1 }
+    ty = get4(e,0)
+    if ty == 256 { return 27 }
+    if ty == 512 {
+        kind_ = e[12]
+        if kind_ == 14 { return 27 }
+        if kind_ == 13 { release_keys(d) }
+        if kind_ == 7 { d[D_MIN] = 1 }
+        if kind_ == 9 or kind_ == 8 or kind_ == 3 { d[D_MIN] = 0 }
+        d[D_DIRTY] = 1
+    }
+    if ty == 768 or ty == 769 {
+        if e[13] != 0 { return 0 }
+        k = hg_sdl(get4(e,20))
+        return event_key(d,k,ty == 768)
+    }
+    if ty == 1025 and e[16] == 1 { return pointing(d,t,get4(e,20),get4(e,24)) }
+    return 0
+}
+fn os_target(d,level) {
+    host(7,11,"")
+    if not host(7,40+level,"") { return 0 }
+    return host(7,60+level,"") == 0
+}
+fn os_draw(d,f) {
+    if host(7,50+d[D_SIZE],f) != 0 or host(7,7,"") != 0 or host(7,8,"") != 0 { return 0 }
+    return 1
+}
+fn os_show(d,f) {
+    if not os_draw(d,f) { return 0 }
+    host(7,9,"")
+    return 1
+}
+fn os_test_event(d) {
+    e = bytes(64)
+    set4(e,0,768) e[12] = 1 set4(e,20,'m')
+    return host(7,15,e) == 1
+}
+fn os_readback(d,f) {
+    b = bytes(921600)
+    if not os_draw(d,f) or host(7,16,b) != 0 { return 0 }
+    host(7,9,"")
+    # SDL may fill the unused high byte on some displays.
+    if b == f { return 1 }
+    for i in 0 .. 230400 {
+        if get4(b,i*4) & 0xffffff != get4(f,i*4) { return 0 }
+    }
+    return 1
+}

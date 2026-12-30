@@ -1,0 +1,3 @@
+dpkg-deb: building package 'heliograph-lab' in 'heliograph-lab_0.1.0-2_amd64.deb'.
+PASS Heliograph event, timing panel, six views and display readback
+7b6af2b790fa68e3908cb96dd9d65c63f6137bdb1bef06b66eefbbe53932e4f4  heliograph-lab_0.1.0-2_amd64.deb

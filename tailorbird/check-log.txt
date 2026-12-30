@@ -1,0 +1,96 @@
+# Verify one complete B run followed by one R run against the PCP OS fixtures.
+# Every emitted counter is included. Timings depend on the machine.
+# With no fourth input the guest contract applies. =desktop selects desktop
+# telemetry instead. The two completion formats cannot substitute for each other.
+data TB_ORDER = "152364"
+data TB_KEYS = "source\0tris\0culled\0transformed\0raster\0sampled\0zpass_tris\0covered\0zpass_px\0"
+data TB_HEADER = "source\tsubmitted\tculled\tvertices\trasterized\tsampled\tvisible_writes\tcovered\twrites\tcolor_sha256\tdepth_sha256"
+fn cursor(text) {
+    c = list(3)
+    c[0] = text
+    c[1] = 0
+    return c
+}
+fn take(c, sep) {
+    x = c[0]
+    i = c[1]
+    if i >= len(x) { stop("Missing value or truncated log") }
+    j = find(x,sep,i)
+    c[1] = j+1
+    if sep == 10 and j > i and x[j-1] == 13 { j -= 1 }
+    return x[i:j]
+}
+fn more(c) { return c[1] < len(c[0]) }
+fn expect(a,b) {
+    if a != b { stop("Expected [",b,"] got [",a,"]") }
+}
+fn field(c, name) {
+    s = take(c,32)
+    i = find(s,'=',0)
+    expect(s[0:i],name)
+    if i+1 >= len(s) { stop("Missing value for ", name) }
+    value = s[i+1:len(s)]
+    n = number(value)
+    if n < 0 or value != decimal(n) { stop("Malformed field ",name) }
+    return n
+}
+fn check(c, key, val) { expect(decimal(field(c,key)),val) }
+fn prefix(x,p) { return len(x) >= len(p) and x[0:len(p)] == p }
+fn row(logs) {
+    while more(logs) {
+        s = take(logs,10)
+        if prefix(s,"HFRAME") or prefix(s,"HRES") or prefix(s,"HELIOGRAPH finished") or prefix(s,"Heliograph: test complete") { return s }
+    }
+    return ""
+}
+fn finished(logs,n) {
+    if logs[2] { return expect(row(logs),"Heliograph: test complete") }
+    expect(row(logs),join("HELIOGRAPH finished test=",decimal(n)))
+}
+fn measured(logs, reference, mode, frame) {
+    r = cursor(take(reference,10))
+    c = cursor(row(logs))
+    if mode > 0 {
+        expect(take(c,32),"HFRAME")
+        expect(take(r,9),decimal(mode))
+        expect(take(r,9),decimal(426+frame*7))
+        expect(take(r,9),"0")
+        check(c,"tier",decimal(mode-1))
+    } else {
+        expect(take(c,32),"HRES")
+        check(c,"width",take(r,9))
+        check(c,"height",take(r,9))
+        expect(take(r,9),decimal(frame))
+    }
+    check(c,"frame",decimal(frame))
+    keys = cursor(TB_KEYS)
+    for i in 0 .. 9 { check(c,take(keys,0),take(r,9)) }
+    draw = field(c,"render_us")
+    present = field(c,"present_us")
+    check(c,"total_us",decimal(draw+present))
+    if not logs[2] { field(c,"free_pages") }
+    if more(c) { stop("Unexpected extra telemetry") }
+}
+fn main(serial, table, ladder, contract) {
+    logs = cursor(serial)
+    logs[2] = 0
+    if kind(contract) != 0 {
+        if contract != "desktop" { stop("Omit the fourth argument for Tailorbird or specify =desktop") }
+        logs[2] = 1
+    }
+    a = cursor(table)
+    b = cursor(ladder)
+    expect(take(a,10),join("mode\tangle\tmaterial\t",TB_HEADER))
+    expect(take(b,10),join("width\theight\tframe\t",TB_HEADER))
+    for i in 0 .. 6 {
+        for j in 0 .. 42 { measured(logs,a,TB_ORDER[i]-'0',j) }
+        # The desktop fixture also contains nine poses outside the B sweep.
+        for j in 0 .. 9 { take(a,10) }
+    }
+    finished(logs,1)
+    for i in 0 .. 6 { for j in 0 .. 12 { measured(logs,b,0,j) } }
+    finished(logs,2)
+    expect(row(logs),"")
+    if more(a) or more(b) { stop("Trailing fixture rows") }
+    return "PASS 252 HFRAME and 72 HRES rows, nine counters per frame, ordered completion\n"
+}
